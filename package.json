@@ -1,0 +1,11 @@
+{
+  "name": "was-koche-ich",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Web-App, die aus den eigenen Gerichten zufällige Vorschläge macht.",
+  "scripts": {
+    "test": "node --test logic.test.js",
+    "start": "python3 -m http.server 8000"
+  }
+}

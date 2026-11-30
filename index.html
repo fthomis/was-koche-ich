@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#c8553d">
+  <title>Was koche ich heute?</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="kopf">
+    <h1>Was koche ich heute?</h1>
+  </header>
+
+  <main>
+    <!-- Ansicht 1: Vorschläge -->
+    <section id="ansicht-vorschlaege" class="ansicht">
+      <form id="filter" class="filter">
+        <!-- Die Filtergruppen werden aus config.js erzeugt (app.js → renderFilter) -->
+      </form>
+      <button id="btn-vorschlagen" class="btn btn-gross" type="button">Vorschläge</button>
+      <ul id="vorschlaege" class="karten"></ul>
+      <p id="vorschlaege-leer" class="hinweis" hidden>
+        Keine passenden Gerichte. Probier es mit weniger Filtern.
+      </p>
+    </section>
+
+    <!-- Ansicht 2: Gerichte verwalten -->
+    <section id="ansicht-gerichte" class="ansicht" hidden>
+      <button id="btn-neu" class="btn" type="button">+ Gericht hinzufügen</button>
+      <input id="suche" class="suche" type="search" placeholder="Suchen …" aria-label="Gerichte durchsuchen">
+      <ul id="gerichteliste" class="liste"></ul>
+    </section>
+
+    <!-- Ansicht 3: Backup -->
+    <section id="ansicht-backup" class="ansicht" hidden>
+      <p>Die Gerichte sind nur auf diesem Handy gespeichert. Mach ab und zu ein Backup,
+         z.B. bevor du das Handy wechselst oder Browserdaten löschst.</p>
+      <button id="btn-export" class="btn" type="button">Backup herunterladen</button>
+      <label class="btn btn-sekundaer">
+        Backup wiederherstellen
+        <input id="import-datei" type="file" accept="application/json,.json" hidden>
+      </label>
+    </section>
+  </main>
+
+  <!-- Formular zum Erfassen/Bearbeiten (Dialog) -->
+  <dialog id="dialog-gericht">
+    <form id="form-gericht" method="dialog">
+      <h2 id="dialog-titel">Gericht</h2>
+      <label>Name <input name="name" required maxlength="80"></label>
+      <label>Aufwand <select name="aufwand"></select></label>
+      <label>Küche <select name="kueche"></select></label>
+      <label>Notiz <textarea name="notiz" rows="2" maxlength="300"></textarea></label>
+      <div class="dialog-knoepfe">
+        <button type="button" id="btn-loeschen" class="btn btn-gefahr">Löschen</button>
+        <button type="button" id="btn-abbrechen" class="btn btn-sekundaer">Abbrechen</button>
+        <button type="submit" class="btn">Speichern</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="meldung" class="meldung" role="status" hidden></div>
+
+  <nav class="tabs">
+    <button type="button" data-ansicht="vorschlaege" class="aktiv">Vorschläge</button>
+    <button type="button" data-ansicht="gerichte">Gerichte</button>
+    <button type="button" data-ansicht="backup">Backup</button>
+  </nav>
+</body>
+</html>

@@ -1,0 +1,186 @@
+/* style.css – mobile first, ein Farbschema über CSS-Variablen */
+
+:root {
+  --akzent: #c8553d;
+  --akzent-dunkel: #a3402b;
+  --hintergrund: #faf6f1;
+  --flaeche: #ffffff;
+  --text: #2b2a28;
+  --text-leise: #6f6a63;
+  --rand: #e4ddd3;
+  --gefahr: #b3261e;
+  --radius: 12px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background: var(--hintergrund);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  /* Platz für die fixierte Tab-Leiste unten */
+  padding-bottom: calc(64px + env(safe-area-inset-bottom));
+}
+
+main { max-width: 640px; margin: 0 auto; padding: 0 16px; }
+
+.kopf {
+  background: var(--akzent);
+  color: #fff;
+  padding: calc(14px + env(safe-area-inset-top)) 16px 14px;
+}
+.kopf h1 { margin: 0; font-size: 1.25rem; max-width: 640px; margin-inline: auto; }
+
+/* ---------- Filter ---------- */
+
+.filter fieldset { border: none; padding: 0; margin: 14px 0 0; }
+.filter legend { font-weight: 600; margin-bottom: 6px; }
+
+.chip { display: inline-block; margin: 0 6px 6px 0; }
+.chip input { position: absolute; opacity: 0; pointer-events: none; }
+.chip span {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid var(--rand);
+  border-radius: 999px;
+  background: var(--flaeche);
+  font-size: 0.95rem;
+}
+.chip input:checked + span { background: var(--akzent); border-color: var(--akzent); color: #fff; }
+.chip input:focus-visible + span { outline: 2px solid var(--akzent-dunkel); outline-offset: 2px; }
+
+/* ---------- Knöpfe ---------- */
+
+.btn {
+  display: inline-block;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--akzent);
+  color: #fff;
+  padding: 12px 18px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+}
+.btn:active { background: var(--akzent-dunkel); }
+.btn-gross { width: 100%; margin: 18px 0 12px; padding: 16px; font-size: 1.1rem; }
+.btn-klein { padding: 8px 12px; font-size: 0.9rem; }
+.btn-sekundaer { background: var(--flaeche); color: var(--text); border: 1px solid var(--rand); }
+.btn-gefahr { background: var(--gefahr); }
+
+/* ---------- Vorschlagskarten ---------- */
+
+.karten, .liste { list-style: none; padding: 0; margin: 0; }
+
+.karte {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--flaeche);
+  border: 1px solid var(--rand);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 10px;
+}
+.karte-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.karte-text small { color: var(--text-leise); }
+.karte-text .notiz { font-style: italic; }
+.karte-knoepfe { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
+
+/* ---------- Gerichteliste ---------- */
+
+#ansicht-gerichte .btn { margin-top: 16px; }
+.suche {
+  display: block;
+  width: 100%;
+  margin: 12px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--rand);
+  border-radius: var(--radius);
+  font: inherit;
+}
+.listeneintrag {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  text-align: left;
+  background: var(--flaeche);
+  border: 1px solid var(--rand);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.listeneintrag small { color: var(--text-leise); }
+
+.hinweis { color: var(--text-leise); text-align: center; }
+
+#ansicht-backup { padding-top: 8px; }
+#ansicht-backup .btn { display: block; width: 100%; margin-bottom: 10px; }
+
+/* ---------- Dialog ---------- */
+
+dialog {
+  border: none;
+  border-radius: var(--radius);
+  padding: 20px;
+  width: min(92vw, 480px);
+}
+dialog::backdrop { background: rgb(0 0 0 / 0.4); }
+dialog h2 { margin-top: 0; }
+dialog label { display: block; margin-bottom: 12px; font-weight: 600; }
+dialog input, dialog select, dialog textarea {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 10px;
+  border: 1px solid var(--rand);
+  border-radius: 8px;
+  font: inherit;
+  font-weight: normal;
+}
+.dialog-knoepfe { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+.dialog-knoepfe .btn-gefahr { margin-right: auto; }
+
+/* ---------- Meldung (Toast) ---------- */
+
+.meldung {
+  position: fixed;
+  left: 50%;
+  bottom: calc(76px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  background: var(--text);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  max-width: 90vw;
+}
+
+/* ---------- Tab-Leiste unten ---------- */
+
+.tabs {
+  position: fixed;
+  inset: auto 0 0 0;
+  display: flex;
+  background: var(--flaeche);
+  border-top: 1px solid var(--rand);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.tabs button {
+  flex: 1;
+  border: none;
+  background: none;
+  padding: 16px 0;
+  font: inherit;
+  color: var(--text-leise);
+  cursor: pointer;
+}
+.tabs button.aktiv { color: var(--akzent); font-weight: 700; }
