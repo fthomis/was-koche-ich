@@ -1,186 +1,418 @@
-/* style.css – mobile first, ein Farbschema über CSS-Variablen */
+/* style.css – Rezeptkarten-Box
+   Idee: Die App ist eine Kartei aus Karton. Gerichte sind weisse Karteikarten
+   mit roter Kopflinie und blauen Linien; die Tabs unten sind Karteireiter. */
 
 :root {
-  --akzent: #c8553d;
-  --akzent-dunkel: #a3402b;
-  --hintergrund: #faf6f1;
-  --flaeche: #ffffff;
-  --text: #2b2a28;
-  --text-leise: #6f6a63;
-  --rand: #e4ddd3;
+  /* Box (Hintergrund) */
+  --karton: #c9a77c;
+  --karton-dunkel: #a98559;
+  --karton-hell: #dcc29f;
+  --auf-karton: #3a2a19; /* Text direkt auf dem Karton */
+
+  /* Karte */
+  --papier: #fffdf8;
+  --tinte: #233d7b; /* Kugelschreiber-Blau */
+  --tinte-hell: #4a64a3;
+  --kopflinie: #d2475c; /* rote Linie der Karteikarte */
+  --linie: #cdd8ec; /* blaue Linierung */
+  --text: #2a2723;
+  --text-leise: #6c655c;
+
   --gefahr: #b3261e;
-  --radius: 12px;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --schatten: 0 1px 0 rgb(60 40 20 / 0.12), 0 6px 18px rgb(60 40 20 / 0.18);
+
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "Noto Serif", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  font-family: var(--sans);
   color: var(--text);
-  background: var(--hintergrund);
+  background: var(--karton);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --karton: #2b221b; /* Nussbaum-Box */
+    --karton-dunkel: #1f1813;
+    --karton-hell: #3d3128;
+    --auf-karton: #efe4d3;
+    --papier: #ebe5d8; /* Papier leicht gedimmt, blendet weniger */
+    --linie: #c3cbdb;
+    --schatten: 0 1px 0 rgb(0 0 0 / 0.3), 0 8px 20px rgb(0 0 0 / 0.45);
+    color-scheme: dark;
+  }
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 body {
   margin: 0;
   min-height: 100dvh;
-  /* Platz für die fixierte Tab-Leiste unten */
-  padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  /* leichte Kartonstruktur, ohne Bilddatei */
+  background:
+    radial-gradient(ellipse at 20% 0%, rgb(255 255 255 / 0.10), transparent 60%),
+    radial-gradient(ellipse at 100% 100%, rgb(0 0 0 / 0.10), transparent 55%),
+    var(--karton);
+  padding-bottom: calc(76px + env(safe-area-inset-bottom));
 }
 
-main { max-width: 640px; margin: 0 auto; padding: 0 16px; }
+main { max-width: 560px; margin: 0 auto; padding: 0 18px; }
+
+:focus-visible { outline: 3px solid var(--tinte-hell); outline-offset: 2px; }
+
+/* ---------- Kopf ---------- */
 
 .kopf {
-  background: var(--akzent);
-  color: #fff;
-  padding: calc(14px + env(safe-area-inset-top)) 16px 14px;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: calc(22px + env(safe-area-inset-top)) 18px 4px;
 }
-.kopf h1 { margin: 0; font-size: 1.25rem; max-width: 640px; margin-inline: auto; }
+.kopf h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 2rem;
+  line-height: 1.1;
+  font-weight: 700;
+  color: var(--auf-karton);
+  letter-spacing: -0.01em;
+}
 
-/* ---------- Filter ---------- */
+/* ---------- Filter: kleine Papierzettel ---------- */
 
-.filter fieldset { border: none; padding: 0; margin: 14px 0 0; }
-.filter legend { font-weight: 600; margin-bottom: 6px; }
+.filter fieldset { border: none; padding: 0; margin: 18px 0 0; min-width: 0; }
+.filter legend {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  color: var(--auf-karton);
+  margin-bottom: 8px;
+  padding: 0;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 7px; }
 
-.chip { display: inline-block; margin: 0 6px 6px 0; }
 .chip input { position: absolute; opacity: 0; pointer-events: none; }
 .chip span {
   display: inline-block;
-  padding: 8px 14px;
-  border: 1px solid var(--rand);
-  border-radius: 999px;
-  background: var(--flaeche);
+  padding: 9px 14px;
+  background: var(--papier);
+  color: var(--text);
+  border-radius: 3px;
+  box-shadow: 0 1px 0 rgb(60 40 20 / 0.18);
   font-size: 0.95rem;
+  cursor: pointer;
+  user-select: none;
 }
-.chip input:checked + span { background: var(--akzent); border-color: var(--akzent); color: #fff; }
-.chip input:focus-visible + span { outline: 2px solid var(--akzent-dunkel); outline-offset: 2px; }
+.chip input:checked + span {
+  background: var(--tinte);
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.15);
+}
+.chip input:focus-visible + span { outline: 3px solid var(--tinte-hell); outline-offset: 2px; }
 
 /* ---------- Knöpfe ---------- */
 
 .btn {
   display: inline-block;
   border: none;
-  border-radius: var(--radius);
-  background: var(--akzent);
+  border-radius: 8px;
+  background: var(--tinte);
   color: #fff;
-  padding: 12px 18px;
+  padding: 12px 16px;
   font: inherit;
   font-weight: 600;
   cursor: pointer;
   text-align: center;
+  -webkit-tap-highlight-color: transparent;
 }
-.btn:active { background: var(--akzent-dunkel); }
-.btn-gross { width: 100%; margin: 18px 0 12px; padding: 16px; font-size: 1.1rem; }
-.btn-klein { padding: 8px 12px; font-size: 0.9rem; }
-.btn-sekundaer { background: var(--flaeche); color: var(--text); border: 1px solid var(--rand); }
+.btn:active { transform: translateY(1px); }
+.btn-leise { background: transparent; color: var(--tinte); box-shadow: inset 0 0 0 1.5px var(--tinte); }
 .btn-gefahr { background: var(--gefahr); }
 
-/* ---------- Vorschlagskarten ---------- */
-
-.karten, .liste { list-style: none; padding: 0; margin: 0; }
-
-.karte {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  justify-content: space-between;
-  background: var(--flaeche);
-  border: 1px solid var(--rand);
-  border-radius: var(--radius);
-  padding: 14px;
-  margin-bottom: 10px;
-}
-.karte-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.karte-text small { color: var(--text-leise); }
-.karte-text .notiz { font-style: italic; }
-.karte-knoepfe { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
-
-/* ---------- Gerichteliste ---------- */
-
-#ansicht-gerichte .btn { margin-top: 16px; }
-.suche {
+.btn-ziehen {
   display: block;
   width: 100%;
-  margin: 12px 0;
-  padding: 10px 12px;
-  border: 1px solid var(--rand);
-  border-radius: var(--radius);
-  font: inherit;
+  margin: 24px 0 26px;
+  padding: 17px;
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  background: var(--auf-karton);
+  color: var(--karton);
+  border-radius: 10px;
+  box-shadow: 0 3px 0 var(--karton-dunkel);
 }
-.listeneintrag {
+.btn-ziehen:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--karton-dunkel); }
+
+/* ---------- Kartenstapel ---------- */
+
+.stapel {
+  display: grid;
+  padding: 8px 4px 0;
+  touch-action: pan-y; /* vertikal scrollen erlaubt, horizontal = wischen */
+}
+.stapel > * { grid-area: 1 / 1; }
+
+.karte {
+  background: var(--papier);
+  border-radius: 4px;
+  box-shadow: var(--schatten);
+  color: var(--text);
+}
+.karte.hinten { min-height: 100%; }
+.karte.h1 { transform: translate(7px, 9px) rotate(2deg); }
+.karte.h2 { transform: translate(-6px, 15px) rotate(-2.5deg); filter: brightness(0.97); }
+
+.karte.oben {
+  position: relative;
+  transition: transform 0.18s ease-out, opacity 0.18s ease-out;
+  cursor: grab;
+  user-select: none;
+}
+.karte.oben:active { cursor: grabbing; }
+
+/* Kopfbereich bis zur roten Linie */
+.karte-tags {
   display: flex;
-  flex-direction: column;
+  gap: 14px;
+  padding: 16px 20px 0;
+  font-size: 0.85rem;
+  color: var(--text-leise);
+}
+.karte-name {
+  margin: 0;
+  padding: 6px 20px 12px;
+  font-family: var(--serif);
+  font-size: 1.75rem;
+  line-height: 1.15;
+  font-weight: 600;
+  color: var(--tinte);
+  border-bottom: 2px solid var(--kopflinie);
+  overflow-wrap: anywhere;
+}
+
+/* Linierter Teil: Text sitzt auf den Linien (Zeilenhöhe = Linienabstand) */
+.karte-notiz,
+.karte-zuletzt {
+  margin: 0;
+  padding: 0 20px;
+  line-height: 30px;
+  background: repeating-linear-gradient(to bottom, transparent 0 29px, var(--linie) 29px 30px);
+}
+.karte-notiz { font-style: italic; color: var(--text); }
+.karte-zuletzt { color: var(--text-leise); padding-bottom: 30px; }
+
+.karte-knoepfe {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 4px 20px 20px;
+}
+
+/* Leerzustand */
+.karte.leer {
+  display: grid;
+  place-items: center;
+  min-height: 220px;
+  padding: 24px 28px;
+  text-align: center;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  line-height: 1.45;
+  color: var(--text-leise);
+  border-top: 2px solid var(--kopflinie);
+}
+.karte.leer p { margin: 0; max-width: 28ch; }
+
+/* Der eine Bewegungsmoment: Karten werden aus der Box gezogen */
+.stapel.mischen .oben { animation: ziehen 0.42s cubic-bezier(0.2, 0.8, 0.3, 1) both; }
+.stapel.mischen .h1 { animation: ziehen-h1 0.42s 0.04s cubic-bezier(0.2, 0.8, 0.3, 1) both; }
+.stapel.mischen .h2 { animation: ziehen-h2 0.42s 0.08s cubic-bezier(0.2, 0.8, 0.3, 1) both; }
+@keyframes ziehen    { from { opacity: 0; transform: translateY(-46px) rotate(-7deg); } }
+@keyframes ziehen-h1 { from { opacity: 0; transform: translate(7px, -30px) rotate(6deg); } }
+@keyframes ziehen-h2 { from { opacity: 0; transform: translate(-6px, -20px) rotate(-8deg); } }
+
+/* Blättern unter dem Stapel */
+.stapel-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin-top: 26px;
+  color: var(--auf-karton);
+}
+.stapel-nav[hidden] { display: none; }
+.zaehler { font-family: var(--serif); font-size: 1.05rem; min-width: 5.5em; text-align: center; }
+.btn-rund {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: none;
+  background: var(--karton-hell);
+  color: var(--auf-karton);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* ---------- Gerichte: Karteikasten ---------- */
+
+.gerichte-kopf { display: flex; gap: 10px; margin-top: 20px; }
+.suche {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  border: none;
+  border-radius: 8px;
+  background: var(--papier);
+  color: var(--text);
+  font: inherit;
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.12);
+}
+.anzahl { margin: 14px 2px 10px; color: var(--auf-karton); font-family: var(--serif); }
+
+.kartei { list-style: none; padding: 0; margin: 0; }
+.kartei li + li { margin-top: -2px; } /* Karten liegen dicht wie im Kasten */
+.kartei-eintrag {
+  display: grid;
   gap: 2px;
   width: 100%;
   text-align: left;
-  background: var(--flaeche);
-  border: 1px solid var(--rand);
-  border-radius: var(--radius);
-  padding: 12px 14px;
-  margin-bottom: 8px;
+  background: var(--papier);
+  border: none;
+  border-top: 2px solid var(--kopflinie);
+  border-radius: 4px 4px 0 0;
+  padding: 12px 16px 14px;
   font: inherit;
   color: inherit;
   cursor: pointer;
+  box-shadow: 0 -1px 3px rgb(60 40 20 / 0.15);
 }
-.listeneintrag small { color: var(--text-leise); }
+.kartei-name { font-family: var(--serif); font-size: 1.2rem; color: var(--tinte); font-weight: 600; }
+.kartei-info { font-size: 0.88rem; color: var(--text-leise); }
 
-.hinweis { color: var(--text-leise); text-align: center; }
+.hinweis { color: var(--auf-karton); text-align: center; padding: 24px 0; list-style: none; }
 
-#ansicht-backup { padding-top: 8px; }
-#ansicht-backup .btn { display: block; width: 100%; margin-bottom: 10px; }
+/* ---------- Backup ---------- */
 
-/* ---------- Dialog ---------- */
+.papier {
+  margin-top: 20px;
+  background: var(--papier);
+  border-radius: 4px;
+  border-top: 2px solid var(--kopflinie);
+  box-shadow: var(--schatten);
+  padding: 18px 20px 20px;
+}
+.papier h2 { margin: 0 0 8px; font-family: var(--serif); color: var(--tinte); }
+.papier p { line-height: 1.5; max-width: 60ch; }
+.papier .btn { display: block; width: 100%; margin-top: 10px; }
+
+/* ---------- Dialog: auch eine Karteikarte ---------- */
 
 dialog {
   border: none;
-  border-radius: var(--radius);
-  padding: 20px;
-  width: min(92vw, 480px);
+  border-radius: 4px;
+  padding: 0;
+  width: min(92vw, 460px);
+  background: var(--papier);
+  color: var(--text);
+  box-shadow: var(--schatten);
 }
-dialog::backdrop { background: rgb(0 0 0 / 0.4); }
-dialog h2 { margin-top: 0; }
-dialog label { display: block; margin-bottom: 12px; font-weight: 600; }
+dialog::backdrop { background: rgb(40 25 10 / 0.45); }
+dialog form { padding: 18px 20px 20px; }
+dialog h2 {
+  margin: 0 0 16px;
+  padding-bottom: 10px;
+  font-family: var(--serif);
+  color: var(--tinte);
+  border-bottom: 2px solid var(--kopflinie);
+}
+dialog label { display: block; margin-bottom: 14px; font-size: 0.9rem; color: var(--text-leise); }
 dialog input, dialog select, dialog textarea {
   display: block;
   width: 100%;
   margin-top: 4px;
-  padding: 10px;
-  border: 1px solid var(--rand);
-  border-radius: 8px;
+  padding: 8px 2px;
+  border: none;
+  border-bottom: 1.5px solid var(--linie);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
   font: inherit;
-  font-weight: normal;
+  font-size: 1.05rem;
 }
-.dialog-knoepfe { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+dialog input[name="name"] { font-family: var(--serif); font-size: 1.3rem; color: var(--tinte); }
+dialog input:focus, dialog select:focus, dialog textarea:focus { outline: none; border-bottom-color: var(--tinte); }
+.dialog-knoepfe { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; margin-top: 8px; }
 .dialog-knoepfe .btn-gefahr { margin-right: auto; }
+.dialog-knoepfe [hidden] { display: none; }
 
-/* ---------- Meldung (Toast) ---------- */
+/* ---------- Meldung ---------- */
 
 .meldung {
   position: fixed;
   left: 50%;
-  bottom: calc(76px + env(safe-area-inset-bottom));
+  bottom: calc(88px + env(safe-area-inset-bottom));
   transform: translateX(-50%);
-  background: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--tinte);
   color: #fff;
-  padding: 10px 16px;
-  border-radius: 999px;
-  font-size: 0.9rem;
-  max-width: 90vw;
+  padding: 11px 16px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.25);
+  z-index: 10;
+}
+.meldung[hidden] { display: none; }
+.meldung-aktion {
+  border: none;
+  background: none;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 4px;
+  cursor: pointer;
+  white-space: nowrap;
 }
 
-/* ---------- Tab-Leiste unten ---------- */
+/* ---------- Karteireiter unten ---------- */
 
 .tabs {
   position: fixed;
   inset: auto 0 0 0;
   display: flex;
-  background: var(--flaeche);
-  border-top: 1px solid var(--rand);
-  padding-bottom: env(safe-area-inset-bottom);
+  gap: 6px;
+  justify-content: center;
+  padding: 10px 12px env(safe-area-inset-bottom);
+  background: var(--karton-dunkel);
+  box-shadow: 0 -1px 0 rgb(0 0 0 / 0.12);
 }
 .tabs button {
   flex: 1;
+  max-width: 170px;
   border: none;
-  background: none;
-  padding: 16px 0;
+  border-radius: 8px 8px 0 0;
+  background: var(--karton-hell);
+  color: var(--auf-karton);
+  padding: 13px 0 15px;
   font: inherit;
-  color: var(--text-leise);
+  font-family: var(--serif);
+  font-size: 1.02rem;
   cursor: pointer;
 }
-.tabs button.aktiv { color: var(--akzent); font-weight: 700; }
+.tabs button.aktiv {
+  background: var(--papier);
+  color: var(--tinte);
+  font-weight: 700;
+  box-shadow: inset 0 3px 0 var(--kopflinie);
+}
+
+/* ---------- Bewegung reduzieren ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

@@ -61,14 +61,8 @@ export function ziehe(gerichte, anzahl) {
  * (und von der Zeitumstellung). Hilfsfunktion `datumAlsTag` unten benutzen.
  */
 export function istKuerzlichGekocht(gericht, heute, sperrfristTage) {
-  if (!gericht.zuletztGekocht) return false;
-
-  // Beide Daten als "YYYY-MM-DD" → Date.parse interpretiert das als UTC-Mitternacht.
-  // Dadurch ist die Differenz immer ein ganzzahliges Vielfaches von 24 h,
-  // unabhängig von Uhrzeit und Sommer-/Winterzeit.
-  const MS_PRO_TAG = 24 * 60 * 60 * 1000;
-  const tageHer = (Date.parse(datumAlsTag(heute)) - Date.parse(gericht.zuletztGekocht)) / MS_PRO_TAG;
-  return tageHer < sperrfristTage;
+  const tage = tageSeit(gericht.zuletztGekocht, heute);
+  return tage !== null && tage < sperrfristTage;
 }
 
 // ------------------------------------------------------------
@@ -81,6 +75,31 @@ export function datumAlsTag(datum) {
   const m = String(datum.getMonth() + 1).padStart(2, "0");
   const t = String(datum.getDate()).padStart(2, "0");
   return `${j}-${m}-${t}`;
+}
+
+/**
+ * Anzahl ganzer Kalendertage zwischen einem "YYYY-MM-DD"-Datum und heute.
+ * null, wenn kein Datum gesetzt ist (= noch nie gekocht).
+ *
+ * Beide Daten als "YYYY-MM-DD" → Date.parse interpretiert das als UTC-Mitternacht.
+ * Dadurch ist die Differenz immer ein ganzzahliges Vielfaches von 24 h,
+ * unabhängig von Uhrzeit und Sommer-/Winterzeit.
+ */
+export function tageSeit(tag, heute) {
+  if (!tag) return null;
+  const MS_PRO_TAG = 24 * 60 * 60 * 1000;
+  return Math.round((Date.parse(datumAlsTag(heute)) - Date.parse(tag)) / MS_PRO_TAG);
+}
+
+/** Menschenlesbar: "heute gekocht", "vor 12 Tagen gekocht", "noch nie gekocht" … */
+export function zuletztText(tag, heute) {
+  const t = tageSeit(tag, heute);
+  if (t === null) return "noch nie gekocht";
+  if (t <= 0) return "heute gekocht";
+  if (t === 1) return "gestern gekocht";
+  if (t < 60) return `vor ${t} Tagen gekocht`;
+  const monate = Math.floor(t / 30);
+  return monate < 12 ? `vor ${monate} Monaten gekocht` : "vor über einem Jahr gekocht";
 }
 
 /**

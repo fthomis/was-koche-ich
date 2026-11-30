@@ -4,7 +4,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { filterGerichte, ziehe, istKuerzlichGekocht } from "./logic.js";
+import { filterGerichte, ziehe, istKuerzlichGekocht, zuletztText } from "./logic.js";
 
 const G = [
   { id: "a", name: "A", aufwand: "schnell", kueche: "asiatisch", typ: "vegi", zuletztGekocht: null },
@@ -101,4 +101,15 @@ test("Sperrfrist: über die Zeitumstellung hinweg (Ende Oktober)", () => {
   const nachUmstellung = new Date(2026, 10, 1, 8, 0); // 1. Nov 2026
   assert.equal(istKuerzlichGekocht(mit("2026-10-26"), nachUmstellung, 7), true); // vor 6 Tagen
   assert.equal(istKuerzlichGekocht(mit("2026-10-25"), nachUmstellung, 7), false); // vor 7 Tagen
+});
+
+// ---------- zuletztText ----------
+
+test("Text: relative Angaben", () => {
+  assert.equal(zuletztText(null, heute), "noch nie gekocht");
+  assert.equal(zuletztText("2026-11-22", heute), "heute gekocht");
+  assert.equal(zuletztText("2026-11-21", heute), "gestern gekocht");
+  assert.equal(zuletztText("2026-11-10", heute), "vor 12 Tagen gekocht");
+  assert.equal(zuletztText("2026-08-01", heute), "vor 3 Monaten gekocht");
+  assert.equal(zuletztText("2025-06-01", heute), "vor über einem Jahr gekocht");
 });
