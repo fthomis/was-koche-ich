@@ -12,16 +12,16 @@
 //   zuletztGekocht  Datum als "YYYY-MM-DD" oder null
 
 export const STARTGERICHTE = [
-  { id: "g01", name: "Älplermagronen mit Apfelmus", aufwand: "mittel", kueche: "schweizerisch", notiz: "", zuletztGekocht: null },
-  { id: "g02", name: "Zürcher Geschnetzeltes mit Rösti", aufwand: "mittel", kueche: "schweizerisch", notiz: "", zuletztGekocht: null },
-  { id: "g03", name: "Käsewähe mit Salat", aufwand: "mittel", kueche: "schweizerisch", notiz: "", zuletztGekocht: null },
-  { id: "g04", name: "Spaghetti Bolognese", aufwand: "schnell", kueche: "italienisch", notiz: "", zuletztGekocht: null },
-  { id: "g05", name: "Pilzrisotto", aufwand: "mittel", kueche: "italienisch", notiz: "", zuletztGekocht: null },
+  { id: "g01", name: "Älplermagronen", aufwand: "mittel", kueche: "schweizerisch", notiz: "", zuletztGekocht: null },
+  { id: "g02", name: "Rahmgeschnetzeltes mit Nudeln und Gemüse", aufwand: "mittel", kueche: "schweizerisch", notiz: "", zuletztGekocht: null },
+  { id: "g03", name: "Safranrisotto", aufwand: "mittel", kueche: "schweizerisch", notiz: "", zuletztGekocht: null },
+  { id: "g04", name: "Steinpilzrisotto", aufwand: "mittel", kueche: "italienisch", notiz: "", zuletztGekocht: null },
+  { id: "g05", name: "Nüdeli mit de rote Sauce", aufwand: "schnell", kueche: "italienisch", notiz: "", zuletztGekocht: null },
   { id: "g06", name: "Lasagne", aufwand: "aufwaendig", kueche: "italienisch", notiz: "", zuletztGekocht: null },
-  { id: "g07", name: "Gebratener Reis mit Gemüse und Ei", aufwand: "schnell", kueche: "asiatisch", notiz: "", zuletztGekocht: null },
-  { id: "g08", name: "Pad Thai mit Poulet", aufwand: "mittel", kueche: "asiatisch", notiz: "", zuletztGekocht: null },
-  { id: "g09", name: "Lachs mit Teriyaki und Reis", aufwand: "schnell", kueche: "asiatisch", notiz: "", zuletztGekocht: null },
+  { id: "g07", name: "Chicken Tikka Masala", aufwand: "mittel", kueche: "asiatisch", notiz: "", zuletztGekocht: null },
+  { id: "g08", name: "Flammkuchen", aufwand: "mittel", kueche: "asiatisch", notiz: "", zuletztGekocht: null },
+  { id: "g09", name: "Winzerplätzli", aufwand: "aufwändig", kueche: "asiatisch", notiz: "", zuletztGekocht: null },
   { id: "g10", name: "Fajitas", aufwand: "mittel", kueche: "mexikanisch", notiz: "", zuletztGekocht: null },
-  { id: "g11", name: "Chili sin Carne", aufwand: "mittel", kueche: "mexikanisch", notiz: "", zuletztGekocht: null },
-  { id: "g12", name: "Gemüsecurry mit Kichererbsen", aufwand: "schnell", kueche: "indisch", notiz: "", zuletztGekocht: null },
+  { id: "g11", name: "Filetchüssi", aufwand: "aufwändig", kueche: "mexikanisch", notiz: "", zuletztGekocht: null },
+  { id: "g12", name: "Pouletschenkel im Ofen mit Kartoffeln und Gemüse", aufwand: "schnell", kueche: "indisch", notiz: "", zuletztGekocht: null },
 ];
