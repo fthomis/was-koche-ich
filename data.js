@@ -13,7 +13,7 @@
 export const STARTGERICHTE = [
   { id: "g01", name: "Älplermagronen", aufwand: "mittel", notiz: "", zuletztGekocht: null },
   { id: "g02", name: "Rahmgeschnetzeltes mit Nudeln und Gemüse", aufwand: "mittel", notiz: "", zuletztGekocht: null },
-  { id: "g03", name: "Safranrisotto", aufwand: "mittel", notiz: "", zuletztGekocht: null },
+  { id: "g03", name: "Safranrisotto", aufwand: "schnell", notiz: "", zuletztGekocht: null },
   { id: "g04", name: "Steinpilzrisotto", aufwand: "mittel", notiz: "", zuletztGekocht: null },
   { id: "g05", name: "Nüdeli mit de rote Sauce", aufwand: "schnell", notiz: "", zuletztGekocht: null },
   { id: "g06", name: "Lasagne", aufwand: "aufwaendig", notiz: "", zuletztGekocht: null },
@@ -23,4 +23,12 @@ export const STARTGERICHTE = [
   { id: "g10", name: "Fajitas", aufwand: "mittel", notiz: "", zuletztGekocht: null },
   { id: "g11", name: "Filetchüssi", aufwand: "aufwaendig", notiz: "", zuletztGekocht: null },
   { id: "g12", name: "Pouletschenkel im Ofen mit Kartoffeln und Gemüse", aufwand: "schnell", notiz: "", zuletztGekocht: null },
+  { id: "g13", name: "", aufwand: "", notiz: "", zuletztGekocht: null },
+  { id: "g14", name: "", aufwand: "", notiz: "", zuletztGekocht: null },
+  { id: "g15", name: "", aufwand: "", notiz: "", zuletztGekocht: null },
+  { id: "g16", name: "", aufwand: "", notiz: "", zuletztGekocht: null },
+  { id: "g17", name: "", aufwand: "", notiz: "", zuletztGekocht: null },
+  { id: "g18", name: "", aufwand: "", notiz: "", zuletztGekocht: null },
+  { id: "g19", name: "", aufwand: "", notiz: "", zuletztGekocht: null },
+  { id: "g20", name: "", aufwand: "", notiz: "", zuletztGekocht: null },   
 ];
