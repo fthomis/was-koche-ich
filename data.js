@@ -1,7 +1,18 @@
-// data.js – Startliste, die beim allerersten Öffnen geladen wird.
-// PLATZHALTER: Durch die echten Gerichte deiner Mutter ersetzen.
-// Danach werden die Gerichte im Browser gespeichert (siehe storage.js)
-// und in der App selbst gepflegt; diese Datei wird dann nicht mehr gelesen.
+// data.js – Startliste der Gerichte.
+//
+// Beim ersten Öffnen wird diese Liste im Browser gespeichert (siehe storage.js),
+// danach pflegt man die Gerichte in der App selbst.
+//
+// WICHTIG: Wenn du diese Liste später änderst, erhöhe STARTLISTE_VERSION um 1.
+// Nur dann übernimmt die App deine Änderungen auf Geräten, die sie schon kennen:
+//   - neue ids werden hinzugefügt
+//   - bei bestehenden ids werden Name, Aufwand und Notiz überschrieben
+//   - "zuletzt gekocht" bleibt erhalten
+//   - Einträge mit leerem Namen werden ignoriert
+// Achtung: Was in der App bei einem Gericht mit gleicher id geändert wurde,
+// wird dabei überschrieben. Darum ids nie wiederverwenden.
+
+export const STARTLISTE_VERSION = 2;
 //
 // Datenmodell eines Gerichts:
 //   id              eindeutiger String
