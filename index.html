@@ -24,16 +24,19 @@
         <!-- Filtergruppen werden aus config.js erzeugt (app.js → renderFilter) -->
       </form>
 
-      <button id="btn-vorschlagen" class="btn btn-ziehen" type="button">Karten ziehen</button>
+      <!-- Der Kartenstapel ist der Knopf zum Ziehen -->
+      <button id="btn-vorschlagen" class="deck" type="button">
+        <span class="deck-karte d3" aria-hidden="true"></span>
+        <span class="deck-karte d2" aria-hidden="true"></span>
+        <span class="deck-karte d1" aria-hidden="true"></span>
+        <span class="deck-oben">
+          <span id="deck-titel" class="deck-titel">Karten ziehen</span>
+          <span id="deck-info" class="deck-info"></span>
+        </span>
+      </button>
 
-      <!-- Kartenstapel: oberste Karte mit Inhalt, dahinter angedeutete Karten -->
-      <div id="stapel" class="stapel" aria-live="polite"></div>
-
-      <div id="stapel-nav" class="stapel-nav" hidden>
-        <button type="button" id="btn-zurueck" class="btn-rund" aria-label="Vorherige Karte">‹</button>
-        <span id="zaehler" class="zaehler"></span>
-        <button type="button" id="btn-weiter" class="btn-rund" aria-label="Nächste Karte">›</button>
-      </div>
+      <!-- Ausgelegte Karten: Vorschläge, von denen man eine auswählt -->
+      <div id="auswahl" class="auswahl" aria-live="polite"></div>
     </section>
 
     <!-- Ansicht 2: Gerichte verwalten -->
@@ -67,7 +70,6 @@
       <h2 id="dialog-titel">Gericht</h2>
       <label>Name <input name="name" required maxlength="80" autocomplete="off"></label>
       <label>Aufwand <select name="aufwand"></select></label>
-      <label>Küche <select name="kueche"></select></label>
       <label>Notiz <textarea name="notiz" rows="2" maxlength="300" placeholder="z.B. mit Reis oder Nudeln"></textarea></label>
       <div class="dialog-knoepfe">
         <button type="button" id="btn-loeschen" class="btn btn-gefahr">Löschen</button>
