@@ -39,6 +39,15 @@ test("Filter: Original bleibt unverändert", () => {
   assert.deepEqual(G, kopie);
 });
 
+test("Filter: Mehrfachauswahl (Array)", () => {
+  assert.deepEqual(ids(filterGerichte(G, { aufwand: ["schnell", "mittel"] })), ["a", "b", "c"]);
+  assert.deepEqual(ids(filterGerichte(G, { aufwand: ["aufwaendig"] })), ["d"]);
+});
+
+test("Filter: leeres Array = nichts gewählt = alles", () => {
+  assert.deepEqual(ids(filterGerichte(G, { aufwand: [] })), ["a", "b", "c", "d"]);
+});
+
 // ---------- Ziehen: ziehe ----------
 
 test("Ziehen: richtige Anzahl, keine Duplikate", () => {

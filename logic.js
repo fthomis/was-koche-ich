@@ -9,16 +9,26 @@ import { EGAL } from "./config.js";
  * Filtern
  *
  * Gibt nur die Gerichte zurück, die zu ALLEN gesetzten Filtern passen.
- *   filter = { aufwand: "schnell" | ... | "egal" }
- * Ein Filter mit dem Wert EGAL schränkt nichts ein.
+ * Ein Filterwert kann sein:
+ *   - EGAL ("egal")              → schränkt nichts ein
+ *   - ein einzelner Wert         → Gericht muss genau diesen Wert haben
+ *   - ein Array, z.B. ["schnell", "mittel"]
+ *                                → Gericht muss einen dieser Werte haben;
+ *                                  leeres Array = nichts gewählt = alles erlaubt
  * Das Original-Array darf nicht verändert werden.
  */
+function passt(wertGericht, filterwert) {
+  if (filterwert === EGAL) return true;
+  if (Array.isArray(filterwert)) return filterwert.length === 0 || filterwert.includes(wertGericht);
+  return wertGericht === filterwert;
+}
+
 export function filterGerichte(gerichte, filter) {
   // Für jedes Gericht prüfen: Erfüllt es JEDES Filterfeld?
   // Über Object.entries iteriert, damit ein neues Filterfeld (z.B. "saison")
   // ohne Codeänderung hier funktioniert.
   return gerichte.filter((g) =>
-    Object.entries(filter).every(([feld, wert]) => wert === EGAL || g[feld] === wert)
+    Object.entries(filter).every(([feld, wert]) => passt(g[feld], wert))
   );
 }
 
