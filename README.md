@@ -13,7 +13,7 @@ Kein Framework, kein Build-Schritt: reines HTML, CSS und JavaScript (ES-Module).
 | `logic.js` | Auswahllogik als reine Funktionen (filtern, ziehen, Sperrfrist) |
 | `logic.test.js` | Tests für die Logik |
 | `storage.js` | Speichern im Browser (localStorage), Backup-Export/-Import |
-| `config.js` | Auswahllisten (Küchen, Aufwand, Typ), Anzahl, Sperrfrist |
+| `config.js` | Auswahlliste Aufwand, Anzahl Vorschläge, Sperrfrist |
 | `data.js` | Startliste – **Platzhalter, durch echte Gerichte ersetzen** |
 | `sw.js`, `manifest.json`, `icon*` | PWA: Offline-Betrieb und Installation auf dem Homescreen |
 

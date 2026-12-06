@@ -2,7 +2,7 @@
 // Aufbau: Zustand (state) → render*-Funktionen zeichnen die Oberfläche neu
 //         → Event-Handler ändern den Zustand und rufen render* erneut auf.
 
-import { AUFWAND, KUECHEN, EGAL, ANZAHL_VORSCHLAEGE, SPERRFRIST_TAGE } from "./config.js";
+import { AUFWAND, EGAL, ANZAHL_VORSCHLAEGE, SPERRFRIST_TAGE } from "./config.js";
 import { STARTGERICHTE } from "./data.js";
 import { laden, speichern, exportieren, importieren } from "./storage.js";
 import { erstelleVorschlaege, ziehErsatz, datumAlsTag, zuletztText, neueId } from "./logic.js";
@@ -11,7 +11,7 @@ import { erstelleVorschlaege, ziehErsatz, datumAlsTag, zuletztText, neueId } fro
 
 const state = {
   gerichte: laden()?.gerichte ?? structuredClone(STARTGERICHTE),
-  filter: { aufwand: EGAL, kueche: EGAL },
+  filter: { aufwand: EGAL },
   vorschlaege: [], // gezogene Gerichte (Objekte, gleiche Referenzen wie in state.gerichte)
   aktiv: 0, // Index der obersten Karte im Stapel
   gezogen: false, // wurde schon einmal gezogen? (für den Leerzustand-Text)
@@ -21,7 +21,6 @@ const state = {
 
 const FILTERGRUPPEN = [
   { feld: "aufwand", titel: "Wie viel Zeit?", optionen: AUFWAND },
-  { feld: "kueche", titel: "Worauf hast du Lust?", optionen: KUECHEN },
 ];
 
 const bewegungReduziert = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -91,7 +90,6 @@ function karteHtml(g) {
   return `
     <article class="karte oben" data-id="${esc(g.id)}">
       <div class="karte-tags">
-        <span>${esc(label(KUECHEN, g.kueche))}</span>
         <span>${esc(label(AUFWAND, g.aufwand))}</span>
       </div>
       <h2 class="karte-name">${esc(g.name)}</h2>
@@ -114,7 +112,7 @@ function renderStapel({ mischen = false } = {}) {
       <div class="karte hinten h2"></div>
       <div class="karte hinten h1"></div>
       <div class="karte leer">
-        <p>${state.gezogen ? "Keine passenden Gerichte. Wähle bei den Filtern «Egal»." : "Wähle oben aus, worauf du Lust hast, und zieh dann deine Karten."}</p>
+        <p>${state.gezogen ? "Keine passenden Gerichte. Wähle bei den Filtern «Egal»." : "Wähle oben, wie viel Zeit du hast, und zieh dann deine Karten."}</p>
       </div>`;
     $("#stapel-nav").hidden = true;
     return;
@@ -153,7 +151,7 @@ function renderGerichteliste() {
     <li>
       <button type="button" class="kartei-eintrag" data-id="${esc(g.id)}">
         <span class="kartei-name">${esc(g.name)}</span>
-        <span class="kartei-info">${esc(label(KUECHEN, g.kueche))}, ${esc(label(AUFWAND, g.aufwand).toLowerCase())}</span>
+        <span class="kartei-info">${esc(label(AUFWAND, g.aufwand))}</span>
         <span class="kartei-info">${zuletztText(g.zuletztGekocht, new Date())}</span>
       </button>
     </li>`
@@ -262,12 +260,11 @@ function wischenEinrichten() {
 function oeffneDialog(id = null) {
   state.bearbeiteId = id;
   const g = state.gerichte.find((x) => x.id === id) ?? {
-    name: "", aufwand: AUFWAND[0].id, kueche: KUECHEN[0].id, notiz: "",
+    name: "", aufwand: AUFWAND[0].id, notiz: "",
   };
   const form = $("#form-gericht");
   form.name.value = g.name;
   form.aufwand.value = g.aufwand;
-  form.kueche.value = g.kueche;
   form.notiz.value = g.notiz ?? "";
   $("#dialog-titel").textContent = id ? "Gericht bearbeiten" : "Neues Gericht";
   $("#btn-loeschen").hidden = !id;
@@ -279,7 +276,6 @@ function dialogSpeichern() {
   const werte = {
     name: form.name.value.trim(),
     aufwand: form.aufwand.value,
-    kueche: form.kueche.value,
     notiz: form.notiz.value.trim(),
   };
   if (!werte.name) return;
@@ -317,7 +313,6 @@ function init() {
   renderStapel();
   const form = $("#form-gericht");
   fuelleSelect(form.aufwand, AUFWAND);
-  fuelleSelect(form.kueche, KUECHEN);
 
   $("#filter").addEventListener("change", (e) => {
     state.filter[e.target.name] = e.target.value;

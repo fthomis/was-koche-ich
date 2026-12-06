@@ -9,8 +9,7 @@ import { EGAL } from "./config.js";
  * Filtern
  *
  * Gibt nur die Gerichte zurück, die zu ALLEN gesetzten Filtern passen.
- *   filter = { aufwand: "schnell" | ... | "egal",
- *              kueche:  "asiatisch" | ... | "egal" }
+ *   filter = { aufwand: "schnell" | ... | "egal" }
  * Ein Filter mit dem Wert EGAL schränkt nichts ein.
  * Das Original-Array darf nicht verändert werden.
  */
