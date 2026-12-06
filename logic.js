@@ -140,6 +140,27 @@ export function ziehErsatz(gerichte, filter, aktuelleIds, heute, sperrfristTage)
   return ersatz ?? null;
 }
 
+/**
+ * Übernimmt eine geänderte Startliste (data.js) in die gespeicherten Gerichte.
+ * Neue ids werden angehängt; bei bestehenden ids werden Name, Aufwand und Notiz
+ * aus der Startliste übernommen, das Datum "zuletztGekocht" bleibt erhalten.
+ * Einträge ohne Namen in der Startliste werden übersprungen.
+ * Gibt ein neues Array zurück, die Eingaben bleiben unverändert.
+ */
+export function startlisteUebernehmen(gespeichert, startliste) {
+  const ergebnis = gespeichert.map((g) => ({ ...g }));
+  for (const start of startliste) {
+    if (!start.name?.trim()) continue;
+    const vorhanden = ergebnis.find((g) => g.id === start.id);
+    if (vorhanden) {
+      Object.assign(vorhanden, { name: start.name, aufwand: start.aufwand, notiz: start.notiz ?? "" });
+    } else {
+      ergebnis.push({ ...start });
+    }
+  }
+  return ergebnis;
+}
+
 /** Erzeugt eine eindeutige ID für neue Gerichte. */
 export function neueId() {
   if (globalThis.crypto?.randomUUID) return crypto.randomUUID();

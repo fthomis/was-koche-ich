@@ -5,15 +5,31 @@
 // webseite : https://fthomis.github.io/was-koche-ich/
 
 import { AUFWAND, ANZAHL_VORSCHLAEGE, SPERRFRIST_TAGE } from "./config.js";
-import { STARTGERICHTE } from "./data.js";
+import { STARTGERICHTE, STARTLISTE_VERSION } from "./data.js";
 import { laden, speichern, exportieren, importieren } from "./storage.js";
-import { erstelleVorschlaege, ziehErsatz, filterGerichte, datumAlsTag, zuletztText, neueId } from "./logic.js";
+import {
+  erstelleVorschlaege, ziehErsatz, filterGerichte, datumAlsTag, zuletztText, neueId, startlisteUebernehmen,
+} from "./logic.js";
 
 // ---------- Zustand ----------
 
+/**
+ * Gerichte beim Start laden:
+ * - noch nichts gespeichert → Startliste aus data.js
+ * - gespeicherte Startliste älter als data.js → Änderungen übernehmen
+ * Einträge ohne Namen (leere Platzhalter in data.js) werden ignoriert.
+ */
+function gerichteLaden() {
+  const gespeichert = laden();
+  let gerichte = gespeichert?.gerichte ?? structuredClone(STARTGERICHTE);
+  if (gespeichert && (gespeichert.startVersion ?? 1) < STARTLISTE_VERSION) {
+    gerichte = startlisteUebernehmen(gerichte, STARTGERICHTE);
+  }
+  return gerichte.filter((g) => g.name?.trim());
+}
+
 const state = {
-  // Einträge ohne Namen (leere Platzhalter in data.js) werden ignoriert
-  gerichte: (laden()?.gerichte ?? structuredClone(STARTGERICHTE)).filter((g) => g.name?.trim()),
+  gerichte: gerichteLaden(),
   filter: { aufwand: AUFWAND.map((a) => a.id) }, // Mehrfachauswahl; anfangs alles gewählt
   vorschlaege: [], // gezogene Gerichte (Objekte, gleiche Referenzen wie in state.gerichte)
   gewaehltId: null, // id des Gerichts, das heute gekocht wird
@@ -42,7 +58,7 @@ function esc(text) {
 const label = (liste, id) => liste.find((o) => o.id === id)?.label ?? id;
 
 function speichernUndPruefen() {
-  if (!speichern({ gerichte: state.gerichte })) {
+  if (!speichern({ gerichte: state.gerichte, startVersion: STARTLISTE_VERSION })) {
     melde("Speichern hat nicht geklappt. Lade sicherheitshalber ein Backup herunter.");
   }
 }
@@ -354,8 +370,8 @@ function init() {
     }
   });
 
-  // Beim allerersten Start die Startliste speichern
-  if (!laden()) speichernUndPruefen();
+  // Beim ersten Start bzw. nach einer neuen Startliste-Version speichern
+  if ((laden()?.startVersion ?? 0) < STARTLISTE_VERSION) speichernUndPruefen();
 
   // Service Worker für Offline-Betrieb (nur über http(s)/localhost, nicht file://)
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {

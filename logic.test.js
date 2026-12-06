@@ -4,7 +4,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { filterGerichte, ziehe, istKuerzlichGekocht, zuletztText } from "./logic.js";
+import { filterGerichte, ziehe, istKuerzlichGekocht, zuletztText, startlisteUebernehmen } from "./logic.js";
 
 const G = [
   { id: "a", name: "A", aufwand: "schnell", kueche: "asiatisch", typ: "vegi", zuletztGekocht: null },
@@ -121,4 +121,24 @@ test("Text: relative Angaben", () => {
   assert.equal(zuletztText("2026-11-10", heute), "vor 12 Tagen gekocht");
   assert.equal(zuletztText("2026-08-01", heute), "vor 3 Monaten gekocht");
   assert.equal(zuletztText("2025-06-01", heute), "vor über einem Jahr gekocht");
+});
+
+// ---------- startlisteUebernehmen ----------
+
+test("Startliste: aktualisieren, ergänzen, Datum behalten, leere ignorieren", () => {
+  const gespeichert = [
+    { id: "g01", name: "Alt", aufwand: "schnell", notiz: "", zuletztGekocht: "2026-11-20" },
+    { id: "x9", name: "In der App erfasst", aufwand: "mittel", notiz: "", zuletztGekocht: null },
+  ];
+  const start = [
+    { id: "g01", name: "Neu", aufwand: "mittel", notiz: "", zuletztGekocht: null },
+    { id: "g02", name: "Dazu", aufwand: "schnell", notiz: "", zuletztGekocht: null },
+    { id: "g03", name: "", aufwand: "", notiz: "", zuletztGekocht: null },
+  ];
+  const r = startlisteUebernehmen(gespeichert, start);
+  assert.deepEqual(r.map((g) => g.id), ["g01", "x9", "g02"]);
+  assert.equal(r[0].name, "Neu");
+  assert.equal(r[0].aufwand, "mittel");
+  assert.equal(r[0].zuletztGekocht, "2026-11-20");
+  assert.equal(gespeichert[0].name, "Alt"); // Eingabe unverändert
 });
