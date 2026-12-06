@@ -2,6 +2,8 @@
 // Aufbau: Zustand (state) → render*-Funktionen zeichnen die Oberfläche neu
 //         → Event-Handler ändern den Zustand und rufen render* erneut auf.
 
+// webseite : https://fthomis.github.io/was-koche-ich/
+
 import { AUFWAND, ANZAHL_VORSCHLAEGE, SPERRFRIST_TAGE } from "./config.js";
 import { STARTGERICHTE } from "./data.js";
 import { laden, speichern, exportieren, importieren } from "./storage.js";
