@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#2b221b" media="(prefers-color-scheme: dark)">
   <title>Was koche ich heute?</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="icon" href="icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="app.js"></script>
@@ -16,22 +16,7 @@
   <!-- Begrüssung beim Öffnen; app.js blendet sie nach kurzer Zeit aus (Antippen überspringt) -->
   <div id="splash" class="splash" aria-hidden="true">
     <div class="splash-inhalt">
-      <div class="splash-medaillon">
-        <svg class="splash-topf" viewBox="0 0 120 120" fill="none" stroke-linecap="round" stroke-linejoin="round">
-          <!-- Dampf -->
-          <path class="dampf d1" d="M47 40c-6-6 6-10 0-18" />
-          <path class="dampf d2" d="M60 37c-6-6 6-10 0-18" />
-          <path class="dampf d3" d="M73 40c-6-6 6-10 0-18" />
-          <!-- Deckel mit Knauf -->
-          <path class="strich" d="M37 58a23 11 0 0 1 46 0" />
-          <path class="strich" d="M33 58h54" />
-          <circle class="strich" cx="60" cy="45" r="3" />
-          <!-- Topf mit roter Linie (wie die Kopflinie der Karteikarte) -->
-          <rect class="strich topf-koerper" x="37" y="62" width="46" height="31" rx="7" />
-          <path class="topf-linie" d="M37 71h46" />
-          <path class="strich" d="M37 70h-8M83 70h8" />
-        </svg>
-      </div>
+      <img class="splash-koch" src="koch.jpg" alt="" width="480" height="634">
       <p class="splash-gruss">Hallo Mami</p>
     </div>
   </div>
@@ -65,7 +50,7 @@
     <!-- Ansicht 2: Gerichte verwalten -->
     <section id="ansicht-gerichte" class="ansicht" hidden>
       <div class="gerichte-kopf">
-        <input id="suche" class="suche" type="search" placeholder="Gericht suchen" aria-label="Gerichte durchsuchen">
+        <input id="suche" class="suche" type="search" placeholder="Gerichte suchen" aria-label="Gerichte durchsuchen">
         <button id="btn-neu" class="btn" type="button">Neues Gericht</button>
       </div>
       <p id="anzahl-gerichte" class="anzahl"></p>
@@ -89,6 +74,7 @@
         </label>
       </div>
     </section>
+    <p class="signatur">von Fabian</p>
   </main>
 
   <!-- Formular zum Erfassen/Bearbeiten -->

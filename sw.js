@@ -3,10 +3,10 @@
 // geladen (und zwischengespeichert). Nur offline kommt die gespeicherte Kopie.
 // Vorteil beim Entwickeln: keine veralteten Dateien aus dem Cache.
 
-const CACHE = "was-koche-ich-v6";
+const CACHE = "was-koche-ich-v10";
 const APP_DATEIEN = [
   "./", "./index.html", "./style.css", "./app.js", "./logic.js", "./storage.js",
-  "./config.js", "./data.js", "./manifest.json", "./icon.svg", "./icon-192.png", "./icon-512.png",
+  "./config.js", "./data.js", "./manifest.json", "./koch.jpg", "./icon-192.png", "./icon-512.png",
 ];
 
 self.addEventListener("install", (e) => {
