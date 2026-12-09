@@ -3,7 +3,7 @@
 // geladen (und zwischengespeichert). Nur offline kommt die gespeicherte Kopie.
 // Vorteil beim Entwickeln: keine veralteten Dateien aus dem Cache.
 
-const CACHE = "was-koche-ich-v12";
+const CACHE = "was-koche-ich-v13";
 const APP_DATEIEN = [
   "./", "./index.html", "./style.css", "./app.js", "./logic.js", "./storage.js",
   "./config.js", "./data.js", "./manifest.json", "./koch.jpg", "./icons/karten-ziehen.png", "./icons/neu-ziehen.png",
