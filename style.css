@@ -1,57 +1,60 @@
-/* style.css – Rezeptkarten-Box
-   Idee: Die App ist eine Kartei aus Karton. Gerichte sind Karteikarten mit
-   roter Kopflinie und blauer Linierung; der Stapel oben ist der Knopf zum
-   Ziehen, die Tabs unten sind Karteireiter. Alles leicht, nichts wuchtig. */
+/* style.css – helles, ruhiges Design nach Mockup:
+   cremefarbener Hintergrund, weisse Karten mit weichem Schatten,
+   kräftige Serifenschrift für Titel, farbige Aufwand-Etiketten (Ampel),
+   Stapel-Banner mit Illustration, Tab-Leiste mit Icons. */
 
 :root {
-  /* Box (Hintergrund) */
-  --karton: #cbab83;
-  --karton-dunkel: #b08f66;
-  --karton-hell: #dcc5a5;
-  --auf-karton: #3b2b1b; /* Text direkt auf dem Karton */
-  --auf-karton-leise: #6a5236;
-
-  /* Karte */
-  --papier: #fffdf8;
-  --papier-rand: #ece5d8;
-  --tinte: #24407f; /* Kugelschreiber-Blau */
-  --tinte-hell: #5470b0;
-  --kopflinie: #d2475c; /* rote Linie der Karteikarte */
-  --linie: #d6dfef; /* blaue Linierung */
-  --text: #2a2723;
-  --text-leise: #79716a;
-
+  --hintergrund: #faf7f2;
+  --flaeche: #ffffff;
+  --rand: #ece6dc;
+  --trennlinie: #eee9e1;
+  --text: #2b2420;
+  --text-leise: #7d746b;
+  --akzent: #b5793d; /* warmes Braun: aktiver Tab, Stapel-Titel */
+  --knopf: #23407a; /* Dunkelblau: «Das koche ich» */
+  --kopflinie: #d2475c; /* Rot: Stempel «Heute» */
   --gefahr: #b3261e;
 
-  /* Ampel für den Aufwand */
-  --ampel-gruen: #3e9a5b;
-  --ampel-gelb: #e0ae2f;
-  --ampel-rot: #d24a36;
+  /* Ampel: Punkt, Etikett-Hintergrund, Etikett-Rand, Etikett-Text */
+  --gruen: #3e9a5b;  --gruen-bg: #e6f3e8;  --gruen-rand: #a9d3b2;  --gruen-text: #2c6b3f;
+  --gelb: #e0a92a;   --gelb-bg: #fcf1d4;   --gelb-rand: #ecd08a;   --gelb-text: #7a5a10;
+  --rot: #d24a36;    --rot-bg: #fbe4e0;    --rot-rand: #eab2a9;    --rot-text: #8f3022;
 
-  --schatten-klein: 0 1px 1px rgb(60 40 20 / 0.10), 0 2px 6px rgb(60 40 20 / 0.10);
-  --schatten: 0 1px 1px rgb(60 40 20 / 0.08), 0 8px 24px -6px rgb(60 40 20 / 0.30);
+  --deck-bg: linear-gradient(135deg, #fdf0e1 0%, #f8dfc3 100%);
+  --deck-rand: #efd2b0;
 
-  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "Noto Serif", Georgia, serif;
+  --schatten-klein: 0 1px 2px rgb(60 40 20 / 0.06), 0 1px 3px rgb(60 40 20 / 0.06);
+  --schatten: 0 1px 2px rgb(60 40 20 / 0.05), 0 6px 18px -4px rgb(60 40 20 / 0.14);
+
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Noto Serif", serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   font-family: var(--sans);
   color: var(--text);
-  background: var(--karton);
+  background: var(--hintergrund);
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --karton: #2b221b; /* Nussbaum-Box */
-    --karton-dunkel: #201913;
-    --karton-hell: #3b3027;
-    --auf-karton: #efe4d3;
-    --auf-karton-leise: #b8a891;
-    --papier: #ece6da; /* Papier leicht gedimmt, blendet weniger */
-    --papier-rand: #d7cfc0;
-    --linie: #c6cedd;
-    --schatten-klein: 0 1px 2px rgb(0 0 0 / 0.4);
-    --schatten: 0 1px 1px rgb(0 0 0 / 0.3), 0 10px 26px -6px rgb(0 0 0 / 0.6);
+    --hintergrund: #1d1a17;
+    --flaeche: #29241f;
+    --rand: #3a332c;
+    --trennlinie: #3a332c;
+    --text: #f1ebe3;
+    --text-leise: #a89d91;
+    --akzent: #e0a66a;
+    --knopf: #3d63ad;
+
+    --gruen-bg: #1f3325; --gruen-rand: #2f5a3b; --gruen-text: #9fd6ad;
+    --gelb-bg: #3a3018;  --gelb-rand: #6b5622;  --gelb-text: #f0d48a;
+    --rot-bg: #3d2420;   --rot-rand: #6e3a31;   --rot-text: #f2b0a5;
+
+    --deck-bg: linear-gradient(135deg, #3a2e23 0%, #4a3826 100%);
+    --deck-rand: #5c4630;
+
+    --schatten-klein: 0 1px 2px rgb(0 0 0 / 0.3);
+    --schatten: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 22px -6px rgb(0 0 0 / 0.5);
     color-scheme: dark;
   }
 }
@@ -62,13 +65,8 @@
 body {
   margin: 0;
   min-height: 100dvh;
-  /* leichte Kartonstruktur, ohne Bilddatei */
-  background:
-    radial-gradient(ellipse at 15% -10%, rgb(255 255 255 / 0.14), transparent 55%),
-    radial-gradient(ellipse at 110% 110%, rgb(0 0 0 / 0.12), transparent 55%),
-    var(--karton);
-  background-attachment: fixed;
-  padding-bottom: calc(72px + env(safe-area-inset-bottom));
+  background: var(--hintergrund);
+  padding-bottom: calc(76px + env(safe-area-inset-bottom));
   -webkit-font-smoothing: antialiased;
   display: flex;
   flex-direction: column;
@@ -81,97 +79,80 @@ main {
   width: 100%;
   max-width: 520px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 18px;
 }
-.kopf { width: 100%; }
 
-:focus-visible { outline: 2px solid var(--tinte-hell); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--knopf); outline-offset: 3px; }
 
 /* ---------- Kopf ---------- */
 
 .kopf {
+  width: 100%;
   max-width: 520px;
   margin: 0 auto;
-  padding: calc(26px + env(safe-area-inset-top)) 20px 0;
+  padding: calc(24px + env(safe-area-inset-top)) 18px 0;
 }
 .kopf h1 {
   margin: 0;
   font-family: var(--serif);
-  font-size: 1.7rem;
+  font-size: 1.75rem;
   line-height: 1.15;
-  font-weight: 500;
-  color: var(--auf-karton);
+  font-weight: 700;
+  color: var(--text);
 }
 
-/* ---------- Filter: leichte Papierzettel ---------- */
+/* ---------- Ampel-Punkt ---------- */
 
-.filter fieldset { border: none; padding: 0; margin: 18px 0 0; min-width: 0; }
-.filter legend {
-  padding: 0;
-  margin-bottom: 10px;
-  font-size: 0.95rem;
-  color: var(--auf-karton);
+.ampel {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ampel-farbe, var(--text-leise));
 }
-.filter legend small { color: var(--auf-karton-leise); font-size: 0.85rem; margin-left: 4px; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.ampel-gruen { --ampel-farbe: var(--gruen); }
+.ampel-gelb { --ampel-farbe: var(--gelb); }
+.ampel-rot { --ampel-farbe: var(--rot); }
+
+/* ---------- Filter: farbige Pillen mit Häkchen ---------- */
+
+.filter fieldset { border: none; padding: 0; margin: 16px 0 0; min-width: 0; }
+.filter legend { padding: 0; margin-bottom: 10px; font-size: 0.95rem; color: var(--text); }
+.filter legend small { color: var(--text-leise); font-size: 0.82rem; margin-left: 4px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
 
 .chip input { position: absolute; opacity: 0; pointer-events: none; }
 .chip > span {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 7px 13px 7px 11px;
+  padding: 6px 11px;
   border-radius: 999px;
-  background: rgb(255 255 255 / 0.28);
-  color: var(--auf-karton);
-  box-shadow: inset 0 0 0 1px rgb(60 40 20 / 0.18);
-  font-size: 0.92rem;
+  border: 1.5px solid var(--rand);
+  background: var(--flaeche);
+  color: var(--text-leise);
+  font-size: 0.86rem;
   cursor: pointer;
   user-select: none;
-  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
 }
-/* kleines Kästchen vor dem Text, wird beim Anwählen zum Häkchen */
+/* Häkchen erscheint nur im angewählten Zustand */
 .chip > span::before {
   content: "";
-  width: 14px;
-  height: 14px;
-  border-radius: 4px;
-  box-shadow: inset 0 0 0 1.5px currentColor;
-  opacity: 0.55;
+  width: 0;
+  height: 12px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 12'%3E%3Cpath d='M1.5 6.5l3.5 3.5 7.5-8' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 12'%3E%3Cpath d='M1.5 6.5l3.5 3.5 7.5-8' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  margin-right: -7px;
+  transition: width 0.15s, margin 0.15s;
 }
-.chip input:checked + span {
-  background: var(--papier);
-  color: var(--tinte);
-  box-shadow: var(--schatten-klein);
-}
-.chip input:checked + span::before {
-  opacity: 1;
-  background: var(--tinte)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 7.2l2.3 2.3 4.7-5' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
-    center / 14px no-repeat;
-  box-shadow: none;
-}
-.chip input:focus-visible + span { outline: 2px solid var(--tinte-hell); outline-offset: 2px; }
-
-/* ---------- Ampel-Punkt für den Aufwand ---------- */
-
-.ampel {
-  display: inline-block;
-  flex-shrink: 0;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--ampel-farbe);
-  box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--ampel-farbe) 22%, transparent);
-}
-.ampel-gruen { --ampel-farbe: var(--ampel-gruen); }
-.ampel-gelb { --ampel-farbe: var(--ampel-gelb); }
-.ampel-rot { --ampel-farbe: var(--ampel-rot); }
-
-.aufwand { display: inline-flex; align-items: center; gap: 7px; }
-.chip span .ampel { margin-left: 1px; }
-.karte-tag .ampel { width: 12px; height: 12px; }
-.karte-tag .aufwand { gap: 9px; }
+.chip input:checked + span::before { width: 12px; margin-right: 0; }
+.chip-gruen input:checked + span { background: var(--gruen-bg); border-color: var(--gruen-rand); color: var(--gruen-text); }
+.chip-gelb input:checked + span { background: var(--gelb-bg); border-color: var(--gelb-rand); color: var(--gelb-text); }
+.chip-rot input:checked + span { background: var(--rot-bg); border-color: var(--rot-rand); color: var(--rot-text); }
+.chip input:focus-visible + span { outline: 2px solid var(--knopf); outline-offset: 2px; }
 
 /* ---------- Knöpfe ---------- */
 
@@ -179,157 +160,168 @@ main {
   display: inline-block;
   border: none;
   border-radius: 999px;
-  background: var(--tinte);
+  background: var(--knopf);
   color: #fff;
-  padding: 10px 18px;
+  padding: 9px 18px;
   font: inherit;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 600;
   cursor: pointer;
   text-align: center;
   -webkit-tap-highlight-color: transparent;
-  transition: transform 0.1s, background 0.15s;
+  transition: transform 0.1s, filter 0.15s;
 }
 .btn:active { transform: scale(0.97); }
-.btn-leise { background: transparent; color: var(--tinte); box-shadow: inset 0 0 0 1px var(--tinte-hell); }
-.btn-text {
-  border: none;
-  background: none;
-  padding: 10px 6px;
-  font: inherit;
-  font-size: 0.92rem;
-  color: var(--text-leise);
-  cursor: pointer;
-  text-decoration: underline;
-  text-decoration-color: var(--linie);
-  text-underline-offset: 4px;
-}
-.btn-text:hover { color: var(--tinte); }
+.btn:hover { filter: brightness(1.08); }
+.btn-leise { background: transparent; color: var(--knopf); box-shadow: inset 0 0 0 1.5px var(--rand); }
 .btn-gefahr { background: var(--gefahr); }
 
-/* ---------- Der Stapel (Knopf zum Ziehen) ---------- */
+.btn-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: none;
+  padding: 8px 4px;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--text-leise);
+  cursor: pointer;
+}
+.btn-text:hover { color: var(--text); }
+
+/* Einfarbige Icons aus PNG: Form als Maske, Farbe = Textfarbe */
+.icon-neu,
+.tab-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  background: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+.icon-neu { --icon: url(icons/neu-ziehen.png); width: 16px; height: 16px; }
+
+/* ---------- Stapel-Banner (Knopf zum Ziehen) ---------- */
 
 .deck {
   position: relative;
   display: block;
   width: 100%;
-  height: 116px;
-  margin: 26px 0 30px;
+  margin: 22px 0 28px;
   padding: 0;
   border: none;
   background: none;
   cursor: pointer;
+  text-align: left;
   -webkit-tap-highlight-color: transparent;
 }
-.deck-karte,
-.deck-oben {
+/* zwei angedeutete Karten darunter */
+.deck::before,
+.deck::after {
+  content: "";
   position: absolute;
-  inset: 0;
-  border-radius: 6px;
-  background: var(--papier);
-  box-shadow: var(--schatten-klein);
+  left: 10px;
+  right: 10px;
+  height: 100%;
+  border-radius: 14px;
+  background: var(--flaeche);
+  border: 1px solid var(--deck-rand);
+  top: 6px;
+  z-index: 0;
 }
-.deck-karte.d1 { transform: translate(3px, 5px) rotate(1.2deg); background: #f8f4ec; }
-.deck-karte.d2 { transform: translate(-4px, 9px) rotate(-1.6deg); background: #f2ede3; }
-.deck-karte.d3 { transform: translate(5px, 13px) rotate(2.2deg); background: #ebe5d9; box-shadow: var(--schatten); }
-@media (prefers-color-scheme: dark) {
-  .deck-karte.d1 { background: #e2dccf; }
-  .deck-karte.d2 { background: #d8d1c3; }
-  .deck-karte.d3 { background: #cdc6b7; }
-}
+.deck::after { left: 20px; right: 20px; top: 11px; opacity: 0.7; z-index: -1; }
 
 .deck-oben {
+  position: relative;
+  z-index: 1;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 4px;
-  padding: 0 22px;
-  text-align: left;
-  /* rote Kopflinie + eine blaue Linie, wie die Rückseite einer Karteikarte */
-  background:
-    linear-gradient(var(--kopflinie), var(--kopflinie)) 0 30px / 100% 1.5px no-repeat,
-    linear-gradient(var(--linie), var(--linie)) 0 calc(100% - 26px) / 100% 1px no-repeat,
-    var(--papier);
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 92px;
+  padding: 14px 16px 14px 20px;
+  border-radius: 14px;
+  background: var(--deck-bg);
+  border: 1px solid var(--deck-rand);
+  box-shadow: var(--schatten-klein);
   transition: transform 0.2s cubic-bezier(0.3, 0.7, 0.3, 1);
 }
-.deck-titel { font-family: var(--serif); font-size: 1.45rem; color: var(--tinte); line-height: 1.1; }
+.deck-text { display: grid; gap: 3px; }
+.deck-titel { font-family: var(--serif); font-size: 1.35rem; font-weight: 700; color: var(--akzent); line-height: 1.15; }
+@media (prefers-color-scheme: light) { .deck-titel { color: #8a5527; } }
 .deck-info { font-size: 0.85rem; color: var(--text-leise); }
+.deck-bild { width: 84px; height: auto; margin: -6px 0; }
 
-/* Antippen: oberste Karte hebt sich kurz an */
-.deck:hover .deck-oben { transform: translateY(-3px) rotate(-0.4deg); }
-.deck:active .deck-oben { transform: translateY(-7px) rotate(-1deg); }
+.deck:hover .deck-oben { transform: translateY(-2px); }
+.deck:active .deck-oben { transform: translateY(-5px) scale(0.99); }
 .deck.leer { cursor: default; }
-.deck.leer .deck-titel { color: var(--text-leise); }
+.deck.leer .deck-bild { filter: grayscale(1); opacity: 0.5; }
 
-/* ---------- Ausgelegte Karten ---------- */
+/* ---------- Vorschlagskarten ---------- */
 
-.auswahl { display: grid; gap: 18px; }
+.auswahl { display: grid; gap: 14px; }
 
 .auswahl-hinweis {
   margin: 4px 0 0;
   text-align: center;
-  font-family: var(--serif);
-  font-size: 1.05rem;
-  color: var(--auf-karton-leise);
+  font-size: 0.95rem;
+  color: var(--text-leise);
 }
 
 .karte {
   position: relative;
-  background: var(--papier);
-  border-radius: 6px;
+  background: var(--flaeche);
+  border-radius: 14px;
+  border: 1px solid var(--rand);
   box-shadow: var(--schatten);
   color: var(--text);
-  overflow: hidden;
+  padding: 14px 16px 12px;
 }
-/* leicht unregelmässig hingelegt, wie von Hand ausgeteilt */
-.auswahl .karte:nth-child(1) { transform: rotate(-0.7deg); }
-.auswahl .karte:nth-child(2) { transform: rotate(0.5deg); }
-.auswahl .karte:nth-child(3) { transform: rotate(-0.3deg); }
-.auswahl .karte.gewaehlt { transform: none; }
 
-.karte-tag {
-  margin: 0;
-  padding: 14px 20px 4px;
-  font-size: 0.98rem;
+/* farbiges Etikett mit Punkt */
+.aufwand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px 3px 8px;
+  border-radius: 999px;
+  font-size: 0.8rem;
   font-weight: 500;
-  color: var(--text-leise);
+  line-height: 1.3;
+  background: var(--etikett-bg, var(--trennlinie));
+  color: var(--etikett-text, var(--text-leise));
 }
+.aufwand-gruen { --etikett-bg: var(--gruen-bg); --etikett-text: var(--gruen-text); }
+.aufwand-gelb { --etikett-bg: var(--gelb-bg); --etikett-text: var(--gelb-text); }
+.aufwand-rot { --etikett-bg: var(--rot-bg); --etikett-text: var(--rot-text); }
+
+.karte-tag { margin: 0 0 8px; }
 .karte-name {
   margin: 0;
-  padding: 2px 20px 10px;
+  padding-bottom: 10px;
   font-family: var(--serif);
-  font-size: 1.45rem;
+  font-size: 1.4rem;
   line-height: 1.2;
-  font-weight: 500;
-  color: var(--tinte);
-  border-bottom: 1.5px solid var(--kopflinie);
+  font-weight: 700;
+  color: var(--text);
+  border-bottom: 1px solid var(--trennlinie);
   overflow-wrap: anywhere;
 }
-
-/* Linierter Teil: Text sitzt auf den Linien (Zeilenhöhe = Linienabstand) */
-.karte-notiz,
-.karte-zuletzt,
-.karte-bestaetigung {
-  margin: 0;
-  padding: 0 20px;
-  line-height: 28px;
-  font-size: 0.92rem;
-  background: repeating-linear-gradient(to bottom, transparent 0 27px, var(--linie) 27px 28px);
-}
-.karte-notiz { font-style: italic; }
-.karte-zuletzt { color: var(--text-leise); }
-.karte-bestaetigung { color: var(--tinte); padding-bottom: 28px; }
+.karte-notiz { margin: 8px 0 0; font-size: 0.9rem; font-style: italic; color: var(--text); }
+.karte-zuletzt { margin: 10px 0 0; font-size: 0.88rem; color: var(--text-leise); }
+.karte-zuletzt::first-letter,
+.kartei-info::first-letter { text-transform: uppercase; }
+.karte-bestaetigung { margin: 10px 0 4px; font-size: 0.92rem; color: var(--text); }
 
 .karte-knoepfe {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 10px 14px 14px 20px;
+  margin-top: 12px;
 }
 
-/* Gewählte Karte: Stempel «Heute» oben rechts */
+/* gewählte Karte: Stempel «Heute» */
 .karte.gewaehlt::after {
   content: "Heute";
   position: absolute;
@@ -340,9 +332,9 @@ main {
   border-radius: 4px;
   color: var(--kopflinie);
   font-family: var(--serif);
-  font-size: 0.95rem;
+  font-weight: 700;
+  font-size: 0.92rem;
   transform: rotate(-6deg);
-  opacity: 0.9;
 }
 
 /* Austeilen: Karten fliegen vom Stapel an ihren Platz (Abstand per JS gemessen) */
@@ -371,109 +363,101 @@ main {
   }
 }
 
-/* ---------- Gerichte: Karteikasten ---------- */
+/* ---------- Gerichte ---------- */
 
-.gerichte-kopf { display: flex; gap: 10px; margin-top: 22px; }
+.gerichte-kopf { display: flex; gap: 10px; margin-top: 20px; }
 .suche {
   flex: 1;
   min-width: 0;
   padding: 10px 16px 10px 40px;
-  border: none;
+  border: 1.5px solid var(--rand);
   border-radius: 999px;
-  /* immer Papierweiss mit Lupe, damit das Feld auch ungeklickt klar als Suche erkennbar ist */
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2379716a' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='8.5' cy='8.5' r='5.5'/%3E%3Cpath d='M13 13l4 4'/%3E%3C/svg%3E")
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%237d746b' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='8.5' cy='8.5' r='5.5'/%3E%3Cpath d='M13 13l4 4'/%3E%3C/svg%3E")
       14px center / 17px no-repeat,
-    var(--papier);
+    var(--flaeche);
   color: var(--text);
   font: inherit;
-  box-shadow: var(--schatten-klein);
 }
 .suche::placeholder { color: var(--text-leise); opacity: 1; }
-.suche:focus { outline: none; box-shadow: inset 0 0 0 1.5px var(--tinte-hell); }
-.anzahl { margin: 16px 2px 10px; color: var(--auf-karton-leise); font-size: 0.9rem; }
+.suche:focus { outline: none; border-color: var(--knopf); }
+.anzahl { margin: 16px 2px 10px; color: var(--text-leise); font-size: 0.88rem; }
 
-.kartei { list-style: none; padding: 0; margin: 0; }
-.kartei li + li { margin-top: -3px; } /* Karten liegen dicht wie im Kasten */
+.kartei { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .kartei-eintrag {
   display: grid;
-  gap: 1px;
+  justify-items: start;
+  gap: 4px;
   width: 100%;
   text-align: left;
-  background: var(--papier);
-  border: none;
-  border-top: 1.5px solid var(--kopflinie);
-  border-radius: 5px 5px 0 0;
-  padding: 11px 18px 13px;
+  background: var(--flaeche);
+  border: 1px solid var(--rand);
+  border-radius: 12px;
+  padding: 12px 16px;
   font: inherit;
   color: inherit;
   cursor: pointer;
-  box-shadow: 0 -1px 3px rgb(60 40 20 / 0.12);
+  box-shadow: var(--schatten-klein);
 }
-.kartei li:last-child .kartei-eintrag { border-radius: 5px; box-shadow: var(--schatten); }
-.kartei-name { font-family: var(--serif); font-size: 1.12rem; color: var(--tinte); }
+.kartei-name { font-family: var(--serif); font-size: 1.1rem; font-weight: 700; color: var(--text); }
 .kartei-info { font-size: 0.84rem; color: var(--text-leise); }
 
-.hinweis { color: var(--auf-karton-leise); text-align: center; padding: 24px 0; list-style: none; }
+.hinweis { color: var(--text-leise); text-align: center; padding: 24px 0; list-style: none; }
 
-.verlauf-reset {
-  margin: 26px 0 8px;
-  text-align: center;
-}
-.verlauf-reset p { margin: 8px 0 0; font-size: 0.82rem; color: var(--auf-karton-leise); }
-.verlauf-reset .btn-leise { color: var(--auf-karton); box-shadow: inset 0 0 0 1px var(--auf-karton-leise); }
+.verlauf-reset { margin: 26px 0 8px; text-align: center; }
+.verlauf-reset p { margin: 8px 0 0; font-size: 0.82rem; color: var(--text-leise); }
+.verlauf-reset .btn-leise { color: var(--text); }
 
 /* ---------- Backup ---------- */
 
 .papier {
-  margin-top: 22px;
-  background: var(--papier);
-  border-radius: 6px;
-  border-top: 1.5px solid var(--kopflinie);
+  margin-top: 20px;
+  background: var(--flaeche);
+  border: 1px solid var(--rand);
+  border-radius: 14px;
   box-shadow: var(--schatten);
   padding: 18px 20px 20px;
 }
-.papier h2 { margin: 0 0 8px; font-family: var(--serif); font-weight: 500; color: var(--tinte); }
+.papier h2 { margin: 0 0 8px; font-family: var(--serif); font-weight: 700; color: var(--text); }
 .papier p { line-height: 1.55; font-size: 0.95rem; max-width: 60ch; }
 .papier .btn { display: block; width: 100%; margin-top: 10px; }
 
-/* ---------- Dialog: auch eine Karteikarte ---------- */
+/* ---------- Dialog ---------- */
 
 dialog {
   border: none;
-  border-radius: 6px;
+  border-radius: 16px;
   padding: 0;
   width: min(92vw, 440px);
-  background: var(--papier);
+  background: var(--flaeche);
   color: var(--text);
   box-shadow: var(--schatten);
 }
-dialog::backdrop { background: rgb(40 25 10 / 0.4); }
+dialog::backdrop { background: rgb(30 20 10 / 0.4); }
 dialog form { padding: 18px 20px 20px; }
 dialog h2 {
   margin: 0 0 16px;
   padding-bottom: 10px;
   font-family: var(--serif);
-  font-weight: 500;
-  color: var(--tinte);
-  border-bottom: 1.5px solid var(--kopflinie);
+  font-weight: 700;
+  color: var(--text);
+  border-bottom: 1px solid var(--trennlinie);
 }
 dialog label { display: block; margin-bottom: 14px; font-size: 0.85rem; color: var(--text-leise); }
 dialog input, dialog select, dialog textarea {
   display: block;
   width: 100%;
   margin-top: 4px;
-  padding: 8px 2px;
-  border: none;
-  border-bottom: 1px solid var(--linie);
-  border-radius: 0;
-  background: transparent;
+  padding: 9px 12px;
+  border: 1.5px solid var(--rand);
+  border-radius: 10px;
+  background: var(--hintergrund);
   color: var(--text);
   font: inherit;
   font-size: 1rem;
 }
-dialog input[name="name"] { font-family: var(--serif); font-size: 1.25rem; color: var(--tinte); }
-dialog input:focus, dialog select:focus, dialog textarea:focus { outline: none; border-bottom-color: var(--tinte); }
+dialog input[name="name"] { font-family: var(--serif); font-size: 1.15rem; font-weight: 700; }
+dialog input:focus, dialog select:focus, dialog textarea:focus { outline: none; border-color: var(--knopf); }
 .dialog-knoepfe { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; margin-top: 8px; }
 .dialog-knoepfe .btn-gefahr { margin-right: auto; }
 
@@ -482,12 +466,12 @@ dialog input:focus, dialog select:focus, dialog textarea:focus { outline: none; 
 .meldung {
   position: fixed;
   left: 50%;
-  bottom: calc(82px + env(safe-area-inset-bottom));
+  bottom: calc(86px + env(safe-area-inset-bottom));
   transform: translateX(-50%);
   display: flex;
   align-items: center;
   gap: 14px;
-  background: var(--tinte);
+  background: #2b2420;
   color: #fff;
   padding: 10px 12px 10px 18px;
   border-radius: 999px;
@@ -509,36 +493,35 @@ dialog input:focus, dialog select:focus, dialog textarea:focus { outline: none; 
   white-space: nowrap;
 }
 
-/* ---------- Karteireiter unten ---------- */
+/* ---------- Tab-Leiste mit Icons ---------- */
 
 .tabs {
   position: fixed;
   inset: auto 0 0 0;
   display: flex;
-  gap: 6px;
   justify-content: center;
-  padding: 8px 14px env(safe-area-inset-bottom);
-  background: var(--karton-dunkel);
+  padding: 6px 12px env(safe-area-inset-bottom);
+  background: var(--flaeche);
+  border-top: 1px solid var(--rand);
+  box-shadow: 0 -4px 16px rgb(60 40 20 / 0.05);
 }
 .tabs button {
   flex: 1;
-  max-width: 150px;
+  max-width: 160px;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
   border: none;
-  border-radius: 7px 7px 0 0;
-  background: var(--karton-hell);
-  color: var(--auf-karton-leise);
-  padding: 12px 0 14px;
+  background: none;
+  padding: 6px 0 8px;
   font: inherit;
-  font-size: 0.95rem;
+  font-size: 0.78rem;
+  color: var(--text-leise);
   cursor: pointer;
-  transition: background 0.15s, color 0.15s;
+  transition: color 0.15s;
 }
-.tabs button.aktiv {
-  background: var(--papier);
-  color: var(--tinte);
-  font-weight: 600;
-  box-shadow: inset 0 2px 0 var(--kopflinie);
-}
+.tab-icon { width: 26px; height: 26px; }
+.tabs button.aktiv { color: var(--akzent); font-weight: 600; }
 
 /* ---------- Begrüssung «Hallo Mami» ---------- */
 
@@ -554,9 +537,7 @@ dialog input:focus, dialog select:focus, dialog textarea:focus { outline: none; 
   cursor: pointer;
 }
 .splash.weg { opacity: 0; transform: scale(1.04); pointer-events: none; }
-
 .splash-inhalt { display: grid; justify-items: center; gap: 14px; }
-
 .splash-koch {
   width: min(62vw, 240px);
   height: auto;
@@ -565,16 +546,14 @@ dialog input:focus, dialog select:focus, dialog textarea:focus { outline: none; 
   mask-image: radial-gradient(ellipse 50% 50% at center, #000 72%, transparent 100%);
   animation: koch-rein 0.65s cubic-bezier(0.2, 0.8, 0.3, 1.15) both;
 }
-
 .splash-gruss {
   margin: 0;
   font-family: var(--serif);
   font-size: 2.3rem;
-  font-weight: 500;
+  font-weight: 700;
   color: #3b2b1b;
   animation: gruss 0.6s 0.35s ease-out both;
 }
-
 @keyframes koch-rein { from { opacity: 0; transform: translateY(14px) scale(0.85); } }
 @keyframes gruss { from { opacity: 0; transform: translateY(10px); } }
 
@@ -587,7 +566,7 @@ dialog input:focus, dialog select:focus, dialog textarea:focus { outline: none; 
   font-family: var(--serif);
   font-style: italic;
   font-size: 0.85rem;
-  color: var(--auf-karton-leise);
+  color: var(--text-leise);
 }
 
 /* ---------- Bewegung reduzieren ---------- */

@@ -63,9 +63,11 @@ function ampelHtml(aufwandId) {
   return stufe ? `<span class="ampel ampel-${stufe.ampel}" aria-hidden="true"></span>` : "";
 }
 
-/** Aufwand mit Ampel-Punkt, z.B. «● Schnell». */
-const aufwandHtml = (aufwandId) =>
-  `<span class="aufwand">${ampelHtml(aufwandId)}${esc(label(AUFWAND, aufwandId))}</span>`;
+/** Aufwand als farbiges Etikett mit Ampel-Punkt, z.B. «● Schnell». */
+function aufwandHtml(aufwandId) {
+  const stufe = AUFWAND.find((a) => a.id === aufwandId);
+  return `<span class="aufwand aufwand-${stufe?.ampel ?? "ohne"}">${ampelHtml(aufwandId)}${esc(label(AUFWAND, aufwandId))}</span>`;
+}
 
 function speichernUndPruefen() {
   if (!speichern({ gerichte: state.gerichte, startVersion: STARTLISTE_VERSION })) {
@@ -104,7 +106,7 @@ function renderFilter() {
       ${optionen
         .map(
           (o) => `
-        <label class="chip">
+        <label class="chip${o.ampel ? ` chip-${o.ampel}` : ""}">
           <input type="checkbox" name="${feld}" value="${o.id}" ${state.filter[feld].includes(o.id) ? "checked" : ""}>
           <span>${feld === "aufwand" ? ampelHtml(o.id) : ""}${esc(o.label)}</span>
         </label>`
@@ -129,7 +131,9 @@ function karteHtml(g, i) {
           : `<p class="karte-zuletzt">${zuletztText(g.zuletztGekocht, new Date())}</p>
       <div class="karte-knoepfe">
         <button type="button" class="btn" data-aktion="waehlen">Das koche ich</button>
-        <button type="button" class="btn-text" data-aktion="ersetzen">Andere Karte</button>
+        <button type="button" class="btn-text" data-aktion="ersetzen">
+          <span class="icon-neu" aria-hidden="true"></span>Andere Karte
+        </button>
       </div>`
       }
     </article>`;

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#b8956a" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#2b221b" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#faf7f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1d1a17" media="(prefers-color-scheme: dark)">
   <title>Was koche ich heute?</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon-192.png" type="image/png">
@@ -34,12 +34,12 @@
 
       <!-- Der Kartenstapel ist der Knopf zum Ziehen -->
       <button id="btn-vorschlagen" class="deck" type="button">
-        <span class="deck-karte d3" aria-hidden="true"></span>
-        <span class="deck-karte d2" aria-hidden="true"></span>
-        <span class="deck-karte d1" aria-hidden="true"></span>
         <span class="deck-oben">
-          <span id="deck-titel" class="deck-titel">Karten ziehen</span>
-          <span id="deck-info" class="deck-info"></span>
+          <span class="deck-text">
+            <span id="deck-titel" class="deck-titel">Karten ziehen</span>
+            <span id="deck-info" class="deck-info"></span>
+          </span>
+          <img class="deck-bild" src="icons/karten-ziehen.png" alt="" width="121" height="93">
         </span>
       </button>
 
@@ -98,9 +98,15 @@
   </div>
 
   <nav class="tabs">
-    <button type="button" data-ansicht="vorschlaege" class="aktiv">Karten</button>
-    <button type="button" data-ansicht="gerichte">Gerichte</button>
-    <button type="button" data-ansicht="backup">Backup</button>
+    <button type="button" data-ansicht="vorschlaege" class="aktiv">
+      <span class="tab-icon" style="--icon: url(icons/tab-karten.png)" aria-hidden="true"></span>Karten
+    </button>
+    <button type="button" data-ansicht="gerichte">
+      <span class="tab-icon" style="--icon: url(icons/tab-gerichte.png)" aria-hidden="true"></span>Gerichte
+    </button>
+    <button type="button" data-ansicht="backup">
+      <span class="tab-icon" style="--icon: url(icons/tab-backup.png)" aria-hidden="true"></span>Backup
+    </button>
   </nav>
 </body>
 </html>
