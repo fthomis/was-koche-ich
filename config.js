@@ -7,10 +7,11 @@ export const ANZAHL_VORSCHLAEGE = 3;
 // (wenn möglich) nicht vorgeschlagen. Siehe istKuerzlichGekocht in logic.js.
 export const SPERRFRIST_TAGE = 7;
 
+// ampel: Farbe des Punkts vor dem Label (gruen | gelb | rot, siehe style.css)
 export const AUFWAND = [
-  { id: "schnell", label: "Schnell" },
-  { id: "mittel", label: "Mittel" },
-  { id: "aufwaendig", label: "Aufwändig" },
+  { id: "schnell", label: "Schnell", ampel: "gruen" },
+  { id: "mittel", label: "Mittel", ampel: "gelb" },
+  { id: "aufwaendig", label: "Aufwändig", ampel: "rot" },
 ];
 
 // Wert für "kein Filter" in allen Filterfeldern.
