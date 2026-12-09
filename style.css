@@ -20,8 +20,10 @@
   --gelb: #e0a92a;   --gelb-bg: #fcf1d4;   --gelb-rand: #ecd08a;   --gelb-text: #7a5a10;
   --rot: #d24a36;    --rot-bg: #fbe4e0;    --rot-rand: #eab2a9;    --rot-text: #8f3022;
 
-  --deck-bg: linear-gradient(135deg, #fdf0e1 0%, #f8dfc3 100%);
-  --deck-rand: #efd2b0;
+  --deck-bg: linear-gradient(135deg, #f5d9b8 0%, #ecbf8e 100%);
+  --deck-rand: #dcaa74;
+  --deck-titel: #5e3210;
+  --deck-info: #6e5034;
 
   --schatten-klein: 0 1px 2px rgb(60 40 20 / 0.06), 0 1px 3px rgb(60 40 20 / 0.06);
   --schatten: 0 1px 2px rgb(60 40 20 / 0.05), 0 6px 18px -4px rgb(60 40 20 / 0.14);
@@ -50,8 +52,10 @@
     --gelb-bg: #3a3018;  --gelb-rand: #6b5622;  --gelb-text: #f0d48a;
     --rot-bg: #3d2420;   --rot-rand: #6e3a31;   --rot-text: #f2b0a5;
 
-    --deck-bg: linear-gradient(135deg, #3a2e23 0%, #4a3826 100%);
-    --deck-rand: #5c4630;
+    --deck-bg: linear-gradient(135deg, #4a3826 0%, #5e4429 100%);
+    --deck-rand: #7a5a38;
+    --deck-titel: #f6c58e;
+    --deck-info: #d9c2a6;
 
     --schatten-klein: 0 1px 2px rgb(0 0 0 / 0.3);
     --schatten: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 22px -6px rgb(0 0 0 / 0.5);
@@ -66,7 +70,7 @@ body {
   margin: 0;
   min-height: 100dvh;
   background: var(--hintergrund);
-  padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  padding-bottom: calc(82px + env(safe-area-inset-bottom));
   -webkit-font-smoothing: antialiased;
   display: flex;
   flex-direction: column;
@@ -120,19 +124,19 @@ main {
 .filter fieldset { border: none; padding: 0; margin: 16px 0 0; min-width: 0; }
 .filter legend { padding: 0; margin-bottom: 10px; font-size: 0.95rem; color: var(--text); }
 .filter legend small { color: var(--text-leise); font-size: 0.82rem; margin-left: 4px; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; }
 
 .chip input { position: absolute; opacity: 0; pointer-events: none; }
 .chip > span {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 11px;
+  gap: 5px;
+  padding: 8px 10px;
   border-radius: 999px;
   border: 1.5px solid var(--rand);
   background: var(--flaeche);
   color: var(--text-leise);
-  font-size: 0.86rem;
+  font-size: 0.92rem;
   cursor: pointer;
   user-select: none;
   transition: background 0.15s, border-color 0.15s, color 0.15s;
@@ -148,7 +152,7 @@ main {
   margin-right: -7px;
   transition: width 0.15s, margin 0.15s;
 }
-.chip input:checked + span::before { width: 12px; margin-right: 0; }
+.chip input:checked + span::before { width: 13px; margin-right: 0; }
 .chip-gruen input:checked + span { background: var(--gruen-bg); border-color: var(--gruen-rand); color: var(--gruen-text); }
 .chip-gelb input:checked + span { background: var(--gelb-bg); border-color: var(--gelb-rand); color: var(--gelb-text); }
 .chip-rot input:checked + span { background: var(--rot-bg); border-color: var(--rot-rand); color: var(--rot-text); }
@@ -247,9 +251,8 @@ main {
   transition: transform 0.2s cubic-bezier(0.3, 0.7, 0.3, 1);
 }
 .deck-text { display: grid; gap: 3px; }
-.deck-titel { font-family: var(--serif); font-size: 1.35rem; font-weight: 700; color: var(--akzent); line-height: 1.15; }
-@media (prefers-color-scheme: light) { .deck-titel { color: #8a5527; } }
-.deck-info { font-size: 0.85rem; color: var(--text-leise); }
+.deck-titel { font-family: var(--serif); font-size: 1.35rem; font-weight: 700; color: var(--deck-titel); line-height: 1.15; }
+.deck-info { font-size: 0.85rem; font-weight: 500; color: var(--deck-info); }
 .deck-bild { width: 84px; height: auto; margin: -6px 0; }
 
 .deck:hover .deck-oben { transform: translateY(-2px); }
@@ -466,7 +469,7 @@ dialog input:focus, dialog select:focus, dialog textarea:focus { outline: none; 
 .meldung {
   position: fixed;
   left: 50%;
-  bottom: calc(86px + env(safe-area-inset-bottom));
+  bottom: calc(92px + env(safe-area-inset-bottom));
   transform: translateX(-50%);
   display: flex;
   align-items: center;
@@ -515,12 +518,12 @@ dialog input:focus, dialog select:focus, dialog textarea:focus { outline: none; 
   background: none;
   padding: 6px 0 8px;
   font: inherit;
-  font-size: 0.78rem;
+  font-size: 0.85rem;
   color: var(--text-leise);
   cursor: pointer;
   transition: color 0.15s;
 }
-.tab-icon { width: 26px; height: 26px; }
+.tab-icon { width: 30px; height: 30px; }
 .tabs button.aktiv { color: var(--akzent); font-weight: 600; }
 
 /* ---------- Begrüssung «Hallo Mami» ---------- */
