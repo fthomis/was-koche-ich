@@ -13,6 +13,29 @@
   <script type="module" src="app.js"></script>
 </head>
 <body>
+  <!-- Begrüssung beim Öffnen; app.js blendet sie nach kurzer Zeit aus (Antippen überspringt) -->
+  <div id="splash" class="splash" aria-hidden="true">
+    <div class="splash-inhalt">
+      <div class="splash-medaillon">
+        <svg class="splash-topf" viewBox="0 0 120 120" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Dampf -->
+          <path class="dampf d1" d="M47 40c-6-6 6-10 0-18" />
+          <path class="dampf d2" d="M60 37c-6-6 6-10 0-18" />
+          <path class="dampf d3" d="M73 40c-6-6 6-10 0-18" />
+          <!-- Deckel mit Knauf -->
+          <path class="strich" d="M37 58a23 11 0 0 1 46 0" />
+          <path class="strich" d="M33 58h54" />
+          <circle class="strich" cx="60" cy="45" r="3" />
+          <!-- Topf mit roter Linie (wie die Kopflinie der Karteikarte) -->
+          <rect class="strich topf-koerper" x="37" y="62" width="46" height="31" rx="7" />
+          <path class="topf-linie" d="M37 71h46" />
+          <path class="strich" d="M37 70h-8M83 70h8" />
+        </svg>
+      </div>
+      <p class="splash-gruss">Hallo Mami</p>
+    </div>
+  </div>
+
   <header class="kopf">
     <h1>Was koche ich heute?</h1>
   </header>
@@ -47,6 +70,10 @@
       </div>
       <p id="anzahl-gerichte" class="anzahl"></p>
       <ul id="gerichteliste" class="kartei"></ul>
+      <div class="verlauf-reset">
+        <button id="btn-verlauf-reset" class="btn btn-leise" type="button">Gekocht-Verlauf zurücksetzen</button>
+        <p>Danach gelten alle Gerichte wieder als «noch nie gekocht».</p>
+      </div>
     </section>
 
     <!-- Ansicht 3: Backup -->

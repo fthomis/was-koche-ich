@@ -39,7 +39,7 @@ const state = {
 };
 
 const FILTERGRUPPEN = [
-  { feld: "aufwand", titel: "Wie viel Zeit hast du?", hinweis: "mehrere möglich", optionen: AUFWAND },
+  { feld: "aufwand", titel: "Wie viel Zeit habe ich?", hinweis: "mehrere möglich", optionen: AUFWAND },
 ];
 
 const bewegungReduziert = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -56,6 +56,16 @@ function esc(text) {
 }
 
 const label = (liste, id) => liste.find((o) => o.id === id)?.label ?? id;
+
+/** Farbiger Ampel-Punkt (grün/gelb/rot) für eine Aufwand-Stufe. */
+function ampelHtml(aufwandId) {
+  const stufe = AUFWAND.find((a) => a.id === aufwandId);
+  return stufe ? `<span class="ampel ampel-${stufe.ampel}" aria-hidden="true"></span>` : "";
+}
+
+/** Aufwand mit Ampel-Punkt, z.B. «● Schnell». */
+const aufwandHtml = (aufwandId) =>
+  `<span class="aufwand">${ampelHtml(aufwandId)}${esc(label(AUFWAND, aufwandId))}</span>`;
 
 function speichernUndPruefen() {
   if (!speichern({ gerichte: state.gerichte, startVersion: STARTLISTE_VERSION })) {
@@ -96,7 +106,7 @@ function renderFilter() {
           (o) => `
         <label class="chip">
           <input type="checkbox" name="${feld}" value="${o.id}" ${state.filter[feld].includes(o.id) ? "checked" : ""}>
-          <span>${esc(o.label)}</span>
+          <span>${feld === "aufwand" ? ampelHtml(o.id) : ""}${esc(o.label)}</span>
         </label>`
         )
         .join("")}
@@ -110,7 +120,7 @@ function karteHtml(g, i) {
   const gewaehlt = state.gewaehltId === g.id;
   return `
     <article class="karte${gewaehlt ? " gewaehlt" : ""}" data-index="${i}" style="--i: ${i}">
-      <p class="karte-tag">${esc(label(AUFWAND, g.aufwand))}</p>
+      <p class="karte-tag">${aufwandHtml(g.aufwand)}</p>
       <h2 class="karte-name">${esc(g.name)}</h2>
       ${g.notiz ? `<p class="karte-notiz">${esc(g.notiz)}</p>` : ""}
       ${
@@ -128,7 +138,7 @@ function karteHtml(g, i) {
 /** Text auf dem Stapel: wie viele Gerichte zum Filter passen. */
 function renderDeck() {
   const n = filterGerichte(state.gerichte, state.filter).length;
-  $("#deck-titel").textContent = state.gezogen ? "Neu ziehen" : "Karten ziehen";
+  $("#deck-titel").textContent = `${ANZAHL_VORSCHLAEGE} Karten ziehen`;
   $("#deck-info").textContent = n === 1 ? "1 passendes Gericht" : `${n} passende Gerichte`;
   $("#btn-vorschlagen").classList.toggle("leer", n === 0);
 }
@@ -138,20 +148,26 @@ function renderDeck() {
  * Für jede Karte wird der Abstand zwischen Stapel und Zielposition gemessen,
  * als CSS-Variable gesetzt, und die CSS-Animation startet dort.
  */
-function austeilen() {
+function abstandZumDeck(karte) {
   const deck = $(".deck-oben").getBoundingClientRect();
-  for (const karte of document.querySelectorAll("#auswahl .karte")) {
-    const ziel = karte.getBoundingClientRect();
-    karte.style.setProperty("--von-x", `${deck.left + deck.width / 2 - (ziel.left + ziel.width / 2)}px`);
-    karte.style.setProperty("--von-y", `${deck.top + deck.height / 2 - (ziel.top + ziel.height / 2)}px`);
-  }
+  const k = karte.getBoundingClientRect();
+  karte.style.setProperty("--deck-x", `${deck.left + deck.width / 2 - (k.left + k.width / 2)}px`);
+  karte.style.setProperty("--deck-y", `${deck.top + deck.height / 2 - (k.top + k.height / 2)}px`);
+}
+
+function austeilen() {
+  document.querySelectorAll("#auswahl .karte").forEach(abstandZumDeck);
   const auswahl = $("#auswahl");
   auswahl.classList.remove("austeilen");
   void auswahl.offsetWidth; // Reflow erzwingen, damit die Animation neu startet
   auswahl.classList.add("austeilen");
 }
 
-function renderAuswahl({ austeilen: animieren = false } = {}) {
+/**
+ * @param austeilen  alle Karten vom Stapel fliegen lassen
+ * @param neuIndex   nur diese eine Karte vom Stapel nachziehen («Andere Karte»)
+ */
+function renderAuswahl({ austeilen: animieren = false, neuIndex = null } = {}) {
   const auswahl = $("#auswahl");
   renderDeck();
 
@@ -172,7 +188,15 @@ function renderAuswahl({ austeilen: animieren = false } = {}) {
   auswahl.innerHTML = sichtbar.map((g) => karteHtml(g, state.vorschlaege.indexOf(g))).join("");
 
   auswahl.classList.remove("austeilen");
-  if (animieren && !bewegungReduziert()) austeilen();
+  if (bewegungReduziert()) return;
+  if (animieren) austeilen();
+  if (neuIndex !== null) {
+    const karte = auswahl.querySelector(`.karte[data-index="${neuIndex}"]`);
+    if (karte) {
+      abstandZumDeck(karte);
+      karte.classList.add("nachgezogen");
+    }
+  }
 }
 
 function renderGerichteliste() {
@@ -191,7 +215,7 @@ function renderGerichteliste() {
     <li>
       <button type="button" class="kartei-eintrag" data-id="${esc(g.id)}">
         <span class="kartei-name">${esc(g.name)}</span>
-        <span class="kartei-info">${esc(label(AUFWAND, g.aufwand))}</span>
+        <span class="kartei-info">${aufwandHtml(g.aufwand)}</span>
         <span class="kartei-info">${zuletztText(g.zuletztGekocht, new Date())}</span>
       </button>
     </li>`
@@ -224,12 +248,28 @@ function kartenZiehen() {
   renderAuswahl({ austeilen: true });
 }
 
+let karteInBewegung = false; // verhindert Doppelklicks während der Animation
+
+/** Karte zurück auf den Stapel legen und eine neue nachziehen. */
 function andereKarte(index) {
+  if (karteInBewegung) return;
   const ids = state.vorschlaege.map((g) => g.id);
   const ersatz = ziehErsatz(state.gerichte, state.filter, ids, new Date(), SPERRFRIST_TAGE);
   if (!ersatz) return melde("Keine weiteren passenden Gerichte.");
-  state.vorschlaege[index] = ersatz;
-  renderAuswahl();
+
+  const tauschen = () => {
+    state.vorschlaege[index] = ersatz;
+    renderAuswahl({ neuIndex: index });
+    karteInBewegung = false;
+  };
+
+  const karte = $(`#auswahl .karte[data-index="${index}"]`);
+  if (!karte || bewegungReduziert()) return tauschen();
+
+  karteInBewegung = true;
+  abstandZumDeck(karte);
+  karte.classList.add("zurueck");
+  setTimeout(tauschen, 300); // Dauer = Animation «zurueck» in style.css
 }
 
 /** Gericht auswählen = heute gekocht; damit greift die Sperrfrist. */
@@ -300,6 +340,47 @@ function dialogLoeschen() {
   melde(`«${g.name}» gelöscht.`);
 }
 
+/** Setzt «zuletzt gekocht» bei allen Gerichten zurück (mit Rückgängig). */
+function verlaufZuruecksetzen() {
+  const gekocht = state.gerichte.filter((g) => g.zuletztGekocht);
+  if (gekocht.length === 0) return melde("Es ist noch kein Gericht als gekocht notiert.");
+  const text = gekocht.length === 1 ? "1 Gericht" : `${gekocht.length} Gerichte`;
+  if (!confirm(`Gekocht-Verlauf für ${text} zurücksetzen?`)) return;
+
+  const vorher = new Map(gekocht.map((g) => [g.id, g.zuletztGekocht]));
+  const gewaehltVorher = state.gewaehltId;
+  for (const g of gekocht) g.zuletztGekocht = null;
+  state.gewaehltId = null;
+  speichernUndPruefen();
+  renderGerichteliste();
+  renderAuswahl();
+  melde("Verlauf zurückgesetzt.", {
+    text: "Rückgängig",
+    ausfuehren: () => {
+      for (const g of state.gerichte) if (vorher.has(g.id)) g.zuletztGekocht = vorher.get(g.id);
+      state.gewaehltId = gewaehltVorher;
+      speichernUndPruefen();
+      renderGerichteliste();
+      renderAuswahl();
+    },
+  });
+}
+
+// ---------- Begrüssung ----------
+
+/** Blendet die Begrüssung nach kurzer Zeit aus; Antippen überspringt sie. */
+function begruessungAusblenden() {
+  const splash = $("#splash");
+  if (!splash) return;
+  const weg = () => {
+    if (splash.classList.contains("weg")) return;
+    splash.classList.add("weg");
+    setTimeout(() => splash.remove(), bewegungReduziert() ? 0 : 500); // = Übergang in style.css
+  };
+  splash.addEventListener("click", weg);
+  setTimeout(weg, bewegungReduziert() ? 1200 : 1900);
+}
+
 // ---------- Initialisierung ----------
 
 function fuelleSelect(select, optionen) {
@@ -307,6 +388,7 @@ function fuelleSelect(select, optionen) {
 }
 
 function init() {
+  begruessungAusblenden();
   renderFilter();
   renderAuswahl();
   const form = $("#form-gericht");
@@ -340,6 +422,7 @@ function init() {
     const btn = e.target.closest("button[data-id]");
     if (btn) oeffneDialog(btn.dataset.id);
   });
+  $("#btn-verlauf-reset").addEventListener("click", verlaufZuruecksetzen);
   $("#suche").addEventListener("input", (e) => {
     state.suche = e.target.value;
     renderGerichteliste();
