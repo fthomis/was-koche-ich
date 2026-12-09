@@ -5,7 +5,7 @@ export const ANZAHL_VORSCHLAEGE = 3;
 
 // Gerichte, die innerhalb dieser Anzahl Tage gekocht wurden, werden
 // (wenn möglich) nicht vorgeschlagen. Siehe istKuerzlichGekocht in logic.js.
-export const SPERRFRIST_TAGE = 7;
+export const SPERRFRIST_TAGE = 10;
 
 // ampel: Farbe des Punkts vor dem Label (gruen | gelb | rot, siehe style.css)
 export const AUFWAND = [
