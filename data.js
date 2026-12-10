@@ -12,7 +12,7 @@
 // Achtung: Was in der App bei einem Gericht mit gleicher id geändert wurde,
 // wird dabei überschrieben. Darum ids nie wiederverwenden.
 
-export const STARTLISTE_VERSION = 3;
+export const STARTLISTE_VERSION = 4;
 //
 // Datenmodell eines Gerichts:
 //   id              eindeutiger String
@@ -61,4 +61,10 @@ export const STARTGERICHTE = [
   { id: "765f6674-d0a5-43a5-bcf5-ddd508d6ba2b", name: "Kalte Platte", aufwand: "schnell", notiz: "", zuletztGekocht: null },
   { id: "c35d60e3-b4e8-40ff-99ef-7e1c70d84507", name: "Rotes Thai-Curry mit Poulet", aufwand: "mittel", notiz: "", zuletztGekocht: null },
   { id: "0de99284-12fd-4767-8fa3-e6d894cb4ab4", name: "Asiatisch mit Poulet-minifilet", aufwand: "schnell", notiz: "", zuletztGekocht: null },
+  { id: "g17", name: "Sherrygeschnetzeltes", aufwand: "mittel", notiz: "", zuletztGekocht: null },
+  { id: "g18", name: "Schweinsnierbraten mit Bärlauchfüllung", aufwand: "aufwaendig", notiz: "", zuletztGekocht: null },
+  { id: "g19", name: "Schweinsnierstück mit Honigglasur", aufwand: "aufwaendig", notiz: "", zuletztGekocht: null },
+  { id: "g20", name: "Gefüllter Schweinsfiletbraten (mit Cranberries)", aufwand: "aufwaendig", notiz: "", zuletztGekocht: null },
+  { id: "g21", name: "Pizza im Racletteofen", aufwand: "aufwaendig", notiz: "", zuletztGekocht: null },
+  { id: "g22", name: "Raclette", aufwand: "aufwaendig", notiz: "", zuletztGekocht: null },
 ];
